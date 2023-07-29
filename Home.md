@@ -191,7 +191,7 @@ El método `valueOf` es una función estática que te permite crear una instanci
 El parámetro `data` debe ser una cadena de datos en formato JSON que contenga la información necesaria para construir el mensaje. La cadena debe estar en el siguiente formato:
 
 ```json
-["player_name", "message_format", "messages", "tool_tips", "sounds", isCancelled, "lang", color, format_papi]
+["player_name", "message_format", "messages", "tool_tips", "sounds", "isCancelled", "lang", "color", "format_papi"]
 ```
 
 - `player_name`: El nombre del jugador al que se enviará el mensaje.
