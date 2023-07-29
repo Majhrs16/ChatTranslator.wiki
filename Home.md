@@ -19,7 +19,7 @@ class Ejemplo {
     private API API = new API();
 
     ...
-]
+}
 ```
 
 ### Obtener el idioma de un jugador:
@@ -42,12 +42,12 @@ Esta función te permite enviar un mensaje personalizado al remitente y a los de
 
 ```java
 Message from = new Message(...); // Crear el mensaje original
-    from.setMessageFormat("%ct_messages%"); // NO traducir el mensaje para el remitente.
+	from.setMessageFormat("%ct_messages%"); // NO traducir el mensaje para el remitente.
 
 List<Message> tos = new ArrayList<>();
 Message destinario1 = new Message(); // Crear el mensaje personalizado para el destinario 1
-    destinario1.setFather(from);
-    destinario1.setMessageFormat("$ct_messages$"); // Si traducir el mensaje para el destinario 1.
+	destinario1.setFather(from);
+	destinario1.setMessageFormat("$ct_messages$"); // Si traducir el mensaje para el destinario 1.
 tos.add(destinario1);
 
 Message destinario2 = new Message(from, ...); // Crear el mensaje personalizado para el destinario 2
