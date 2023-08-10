@@ -11,10 +11,10 @@ formats:
     - "Aqui van los sonidos que se enviaran"
 ```
 
-Incluso pueden estar vacios, aun que seria un poco XD.
+Incluso pueden estar vacíos, aunque sería un poco... xd.
 
 ### Nombre del grupo del formato.
-Este nombre representa al grupo en si, y para usarlo debe ser con CoT y usar textualmente el mismo nombre definido.
+Este nombre representa al grupo en si, y para usarlo, debe ser con CoT y utilizar exactamente el mismo nombre definido.
 
 ### formats.toolTips
 Este se traducira siempre y cuando sea diferente el idioma entre el remitente y destinario. Pero al mismo tiempo tendras igualmente acceso a las variables(BETA).
@@ -31,7 +31,7 @@ Variables locales:
 - `$ct_lang_target$` Se remplazara por el idioma del destinario.
 
 Variables externas:
-- Mire el apartado de [CoT](CoT)
+- Consulta la sección de [CoT](CoT) para más detalles sobre las variables externas.
 - Basicamente cualquier variable de PAPI esta disponible en los tooltips y messages.
 
 ## Ejemplos de uso:
@@ -115,18 +115,18 @@ La sintaxis se explica en la seccion dedicada para [CoT](CoT)
 Es una expansion para PAPI integrada en ChatTranslator, a continuacion se explicara a detalle como usarlo:
 
 Tener en cuenta:
-- Todo lo que está {encerrado} son variables externas proporcionadas por CE o PAPI.
 - CoT soporta sub {variables}
+- Todo lo que está {encerrado} son variables externas proporcionadas por CE o PAPI.
 
 ### sendMessage
-Aqui tenemos 2 grupos de formato para el remitente y destinario respectivamente. El separador es la coma(,) que esta entre cada sub lista: `[...], [...]`
+Aqui tenemos 2 grupos de formato para el remitente y destinario respectivamente. El separador es una coma (,) que se encuentra entre cada sublista: `[...], [...]`
 
 `%ct_sendMessage_[['{from_name}', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, '{from_lang}', Boolean color, Boolean PAPI], ['{to_name}', 'configuación_guardada_en_ChT', 'mensajes', 'configuacion_guardada_en_ChT', 'configuacion_guardada_en_ChT', Boolean cancelado, '{to_lang}', Boolean color, Boolean PAPI]]%`
 
 ### translate
-Sin mas que decir...
+El placeholder '%ct_translate; ...%' permite traducir un mensaje de un idioma de origen a un idioma de destino.
 
 `%ct_translate; <sourceLang>; <targetLang>; <mensaje>%`
 
 ### getLang
-Para extraer el source/target Lang se puede utilizar `%ct_getLang_<player_name>%`.
+Para obtener el idioma de origen/destino, puedes utilizar: `%ct_getLang_<player_name>%`.
