@@ -77,3 +77,56 @@ show-native-chat:
   cancel-event: false
   clear-recipients: false
 ```
+
+### Chat condicionado(Avanzado)
+Para este ejemplo en concreto, se necesita unas cuantas dependencias:
+- ConditionalEvents
+- ChatTranslator
+- PlaceholderAPI
+  - Luckperms
+- Luckperms
+
+ADVERTENCIA: Esto cambiara ligeramente en la v1.7.4.
+
+```yaml
+  Config_personalizada_ChT:
+    type: custom
+    custom_event_data:
+      event: majhrs16.cht.events.custom.Message
+      player_variable: getPlayer()
+      variables_to_capture:
+      - '%from_name%;getFather().getPlayerName()'
+      - '%from_messages%;getFather().getMessages()'
+      - '%from_lang%;getFather().getLang()'
+      - '%to_name%;getPlayerName()'
+      - '%to_messages%;getMessages()'
+      - '%to_lang%;getLang()'
+    conditions:
+    - "%ct_papiParse; {from_name}; luckperms_prefix% == vip execute from"
+    actions:
+      from:
+      - 'cancel_event: true'
+      - 'console_message: %ct_broadcast_[["{from_name}", "from_personalized", "{from_messages}", "from_personalized", "from_personalized", false, "es", true, true], ["", "to_personalized", "{from_messages}", "to_personalized", "to_personalized", false, "", true, true], ["", "to_personalized", "{from_messages}", "to_personalized", "to_personalized", false, "", true, true]]%'
+```
+
+La sintaxis se explica en la seccion dedicada para [CoT](CoT)
+
+## CoreTranslator(CoT)
+Es una expansion para PAPI integrada en ChatTranslator, a continuacion se explicara a detalle como usarlo:
+
+Tener en cuenta:
+- Todo lo que está {encerrado} son variables externas proporcionadas por CE o PAPI.
+- CoT soporta sub {variables}
+
+### sendMessage
+Aqui tenemos 2 grupos de formato para el remitente y destinario respectivamente. El separador es la coma(,) que esta entre cada sub lista: `[...], [...]`
+
+`%ct_sendMessage_[['{from_name}', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, '{from_lang}', Boolean color, Boolean PAPI], ['{to_name}', 'configuación_guardada_en_ChT', 'mensajes', 'configuacion_guardada_en_ChT', 'configuacion_guardada_en_ChT', Boolean cancelado, '{to_lang}', Boolean color, Boolean PAPI]]%`
+
+### translate
+Sin mas que decir...
+
+`%ct_translate; <sourceLang>; <targetLang>; <mensaje>%`
+
+### getLang
+Para extraer el source/target Lang se puede utilizar `%ct_getLang_<player_name>%`.
