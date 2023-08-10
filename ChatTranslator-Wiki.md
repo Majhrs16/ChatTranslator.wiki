@@ -118,15 +118,28 @@ Tener en cuenta:
 - CoT soporta sub {variables}
 - Todo lo que está {encerrado} son variables externas proporcionadas por CE o PAPI.
 
-### sendMessage
-Aqui tenemos 2 grupos de formato para el remitente y destinario respectivamente. El separador es una coma (,) que se encuentra entre cada sublista: `[...], [...]`
+Formato de cada grupo de formato en json:
+['{from_name}', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, '{from_lang}', Boolean color, Boolean PAPI]
 
-`%ct_sendMessage_[['{from_name}', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, '{from_lang}', Boolean color, Boolean PAPI], ['{to_name}', 'configuación_guardada_en_ChT', 'mensajes', 'configuacion_guardada_en_ChT', 'configuacion_guardada_en_ChT', Boolean cancelado, '{to_lang}', Boolean color, Boolean PAPI]]%`
+### sendMessage
+sendMessage permite enviar un mensaje al destinario(Si no se cancela) y al destinario(Si no se cancela) a la vez.
+
+`%ct_sendMessage_[[remitente], [destinario]]%`
 
 ### translate
-El placeholder '%ct_translate; ...%' permite traducir un mensaje de un idioma de origen a un idioma de destino.
+translate permite traducir un mensaje de un idioma de origen a un idioma de destino.
 
 `%ct_translate; <sourceLang>; <targetLang>; <mensaje>%`
+
+### Función placeholder para broadcast personalizado
+Esta función permite transmitir mensajes personalizados a múltiples jugadores de una manera configurable. Se define mediante el siguiente placeholder:
+
+`%ct_broadcast_[[from], [to], [term]]%`
+from: Define el mensaje y sus detalles para el remitente.
+to: Define el mensaje y sus detalles para los destinatarios.
+term: Define el mensaje y sus detalles para una entidad específica (por ejemplo, la consola).
+
+Este enfoque brinda una forma flexible de transmitir mensajes con diferentes formatos y destinatarios, mientras aprovecha las capacidades de traducción y personalización proporcionadas por el plugin ChatTranslator.
 
 ### getLang
 Para obtener el idioma de origen/destino, puedes utilizar: `%ct_getLang_<player_name>%`.
