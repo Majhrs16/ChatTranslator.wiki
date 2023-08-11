@@ -91,6 +91,7 @@ Para este ejemplo en concreto, se necesita unas cuantas dependencias:
 - ChatTranslator
 - PlaceholderAPI
   - Luckperms
+  - Player (Solo para evitar fallos)
 - Luckperms
 
 ADVERTENCIA: Esto cambiara ligeramente en la v1.7.4.
