@@ -20,9 +20,16 @@ Este nombre representa al grupo en si, y para usarlo, debe ser con CoT y utiliza
 Este se traducira siempre y cuando sea diferente el idioma entre el remitente y destinario. Pero al mismo tiempo tendras igualmente acceso a las variables(BETA).
 
 ## Variables locales y externas.
-Hay que tener en cuenta una cosa de sutal importancia. Las `%variables%` clasicas seran del remitente tanto para PAPI como para las locales. Por otro lado, Las modernas `$variables$` seran del destinario tanto para PAPI como para las locales. Y por ultimo, estos 2 tipos de variable se pueden acceder desde tooltips y mensajes entre destinario y remitente. Ah casi lo olvido! No importa LAS MAYUS o minusculas, siempre se procesaran(A peticion de DracoHero).
+Hay que tener en cuenta unas cosas importantes:
+- Estos 2 tipos de variable se pueden acceder desde tooltips y mensajes entre destinario y remitente.
+  - Las modernas `$variables$` seran del destinario tanto para PAPI como para las locales.
+  - Las `%variables%` clasicas seran del remitente tanto para PAPI como para las locales.
+- No importa las MAYUS o minusculas, siempre se procesaran(A peticion de DracoHero).
+- ChT admite sub {variables}.
+
 
 Variables locales:
+- `%ct_expand%` Expande horizontalmente hasta el maximo del ancho del chat(Se puede usar varias veces).
 - `%player_name%` Incluso sin PAPI, se remplazara por el nombre del remitente.
 - `$player_name$` Incluso sin PAPI, se remplazara por el nombre del destinario.
 - `%ct_messages%` Se remplazara por el mensaje original sin traducir.
@@ -32,7 +39,7 @@ Variables locales:
 
 Variables externas:
 - Consulta la sección de [CoT](CoT) para más detalles sobre las variables externas.
-- Basicamente cualquier variable de PAPI esta disponible en los tooltips y messages.
+- Basicamente cualquier variable de PAPI esta disponible en formats.messages y formats.toolTips.
 
 ## Ejemplos de uso:
 ### Sin chat, ideal para lobbys de login ;D
@@ -40,7 +47,7 @@ Variables externas:
 formats:
   from:
     messages:
-   - "&cNo permitido chatear&f."
+    - "&cNo permitido chatear&f."
 ```
 
 ### Chat al estilo clasico!
@@ -48,13 +55,13 @@ formats:
 formats:
   from:
     messages:
-   - "&f<&b%player_name%&f> &a%ct_messages%"
+    - "&f<&b%player_name%&f> &a%ct_messages%"
 
   to:
     messages:
-   - "&f<&b%player_name%&f> &a$ct_messages$"
+    - "&f<&b%player_name%&f> &a$ct_messages$"
     toolTips:
-   - "&f[&6%ct_lang_source%&f] &a%ct_messages%"
+    - "&f[&6%ct_lang_source%&f] &a%ct_messages%"
 ```
 
 ### Soporte parcial para otros plugins de chat.
@@ -65,12 +72,12 @@ Para que esto funcione correctamente, por favor instalar la dependencia: [Placeh
 formats:
   to:
     messages:
-   - '%ct_translate; es; $ct_lang_target$; &6[Traducir]%'
+    - '%ct_translate; es; $ct_lang_target$; &6[Traducir]%'
     - ''
     toolTips:
-   - '&f[&6%ct_lang_source% &f-> &6$ct_lang_target$&f] &a$ct_messages$'
+    - '&f[&6%ct_lang_source% &f-> &6$ct_lang_target$&f] &a$ct_messages$'
     sounds:
-   - ENTITY_EXPERIENCE_ORB_PICKUP
+    - ENTITY_EXPERIENCE_ORB_PICKUP
     - ORB_PICKUP
 
 show-native-chat:
