@@ -129,6 +129,16 @@ Formato de cada grupo de formato en json:
 
 `['Nick', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, 'Codigo de idioma', Boolean color, Boolean PAPI]`
 
+Otro ejemplo:
+
+`['Notch', 'from', 'Hello world', 'from', 'from', false, 'en', false, false]`
+
+Otro ejemplo un poco mas realista:
+
+`['Notch', '<%player_name%> %ct_messages%', 'Hello world', '%ct_lang_source%', '', false, 'en', false, false]`
+
+Notese que se puede poner (in)directamente el formato.
+
 ### sendMessage
 sendMessage permite enviar un mensaje al destinario(Si no se cancela) y al destinario(Si no se cancela) a la vez.
 
