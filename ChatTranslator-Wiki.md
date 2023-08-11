@@ -126,7 +126,7 @@ Tener en cuenta:
 - Todo lo que está {encerrado} son variables externas proporcionadas por CE o PAPI.
 
 Formato de cada grupo de formato en json:
-['Nick', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, 'Codigo de idioma', Boolean color, Boolean PAPI]
+`['Nick', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, 'Codigo de idioma', Boolean color, Boolean PAPI]`
 
 ### sendMessage
 sendMessage permite enviar un mensaje al destinario(Si no se cancela) y al destinario(Si no se cancela) a la vez.
