@@ -38,7 +38,7 @@ Variables locales:
 - `$ct_lang_target$` Se remplazara por el idioma del destinario.
 
 Variables externas:
-- Consulta la sección de [CoT](CoT) para más detalles sobre las variables externas.
+- Consulta la sección de [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot) para más detalles sobre las variables externas.
 - Basicamente cualquier variable de PAPI esta disponible en formats.messages y formats.toolTips.
 
 ## Ejemplos de uso:
@@ -116,7 +116,7 @@ ADVERTENCIA: Esto cambiara ligeramente en la v1.7.4.
       - 'console_message: %ct_broadcast_[["{from_name}", "from_personalized", "{from_messages}", "from_personalized", "from_personalized", false, "es", true, true], ["", "to_personalized", "{from_messages}", "to_personalized", "to_personalized", false, "", true, true], ["", "to_personalized", "{from_messages}", "to_personalized", "to_personalized", false, "", true, true]]%'
 ```
 
-La sintaxis se explica en la seccion dedicada para [CoT](CoT)
+La sintaxis se explica en la seccion dedicada para [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot)
 
 ## CoreTranslator(CoT)
 Es una expansion para PAPI integrada en ChatTranslator, a continuacion se explicara a detalle como usarlo:
