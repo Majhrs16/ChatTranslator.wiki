@@ -109,11 +109,11 @@ ADVERTENCIA: Esto cambiara ligeramente en la v1.7.4.
       - '%to_messages%;getMessages()'
       - '%to_lang%;getLang()'
     conditions:
-    - "%ct_papiParse; {from_name}; luckperms_prefix% == vip execute from"
+    - "%ct_papiParse; {from_name}; luckperms_prefix% == vip execute vip"
     actions:
-      from:
+      vip:
       - 'cancel_event: true'
-      - 'console_message: %ct_broadcast_[["{from_name}", "from_personalized", "{from_messages}", "from_personalized", "from_personalized", false, "es", true, true], ["", "to_personalized", "{from_messages}", "to_personalized", "to_personalized", false, "", true, true], ["", "to_personalized", "{from_messages}", "to_personalized", "to_personalized", false, "", true, true]]%'
+      - 'console_message: %ct_broadcast_[["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", true, true], ["", "to_vip", "{from_messages}", "to_vip", "to_vip", false, "", true, true], ["", "to_vip", "{from_messages}", "to_vip", "to_vip", false, "", true, true]]%'
 ```
 
 La sintaxis se explica en la seccion dedicada para [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot)
