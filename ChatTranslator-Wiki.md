@@ -70,7 +70,7 @@ formats:
 formats:
   to:
     messages:
-    - '%ct_translate; es; $cot_lang_target$; &6[Traducir]%'
+    - '%cot_translate; es; $ct_lang_target$; &6[Traducir]%'
     - ''
     toolTips:
     - '&f[&6%ct_lang_source% &f-> &6$ct_lang_target$&f] &a$ct_messages$'
@@ -141,12 +141,12 @@ Notese que se puede poner (in)directamente el formato.
 ### sendMessage
 sendMessage permite enviar un mensaje al destinario(Si no se cancela) y al destinario(Si no se cancela) a la vez.
 
-`%ct_sendMessage; [[remitente], [destinario]]%`
+`%cot_sendMessage; [[remitente], [destinario]]%`
 
 ### translate
 translate permite traducir un mensaje de un idioma de origen a un idioma de destino.
 
-`%ct_translate; <sourceLang>; <targetLang>; <mensaje>%`
+`%cot_translate; <sourceLang>; <targetLang>; <mensaje>%`
 
 ### Función placeholder para broadcast personalizado
 Esta función permite transmitir mensajes personalizados a múltiples jugadores de una manera configurable. Se define mediante el siguiente placeholder:
@@ -159,4 +159,4 @@ Esta función permite transmitir mensajes personalizados a múltiples jugadores 
 Este enfoque brinda una forma flexible de transmitir mensajes con diferentes formatos y destinatarios, mientras aprovecha las capacidades de traducción y personalización proporcionadas por ChT.
 
 ### getLang
-Para obtener el idioma de origen/destino, puedes utilizar: `%ct_getLang_<player_name>%`.
+Para obtener el idioma de origen/destino, puedes utilizar: `%cot_getLang_<player_name>%`.
