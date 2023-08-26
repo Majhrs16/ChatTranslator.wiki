@@ -66,13 +66,11 @@ formats:
 
 ### Soporte parcial para otros plugins de chat.
 
-Para que esto funcione correctamente, por favor instalar la dependencia: [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) junto con su expansion Player para facilitar la deteccion del idioma y evitar crashes.​
-
 ```yaml
 formats:
   to:
     messages:
-    - '%ct_translate; es; $ct_lang_target$; &6[Traducir]%'
+    - '%ct_translate; es; $cot_lang_target$; &6[Traducir]%'
     - ''
     toolTips:
     - '&f[&6%ct_lang_source% &f-> &6$ct_lang_target$&f] &a$ct_messages$'
@@ -91,30 +89,29 @@ Para este ejemplo en concreto, se necesita unas cuantas dependencias:
 - ChatTranslator
 - PlaceholderAPI
   - Luckperms
-  - Player (Solo para evitar fallos)
 - Luckperms
 
-ADVERTENCIA: Esto cambiara ligeramente en la v1.7.4.
-
 ```yaml
-  Config_personalizada_ChT:
+  Config_personalizada_ChT_from:
     type: custom
     custom_event_data:
       event: majhrs16.cht.events.custom.Message
-      player_variable: getPlayer()
+      player_variable: getSender()
       variables_to_capture:
-      - '%from_name%;getFather().getPlayerName()'
-      - '%from_messages%;getFather().getMessages()'
-      - '%from_lang%;getFather().getLang()'
-      - '%to_name%;getPlayerName()'
-      - '%to_messages%;getMessages()'
-      - '%to_lang%;getLang()'
+      - '%from_name%;getSenderName()'
+      - '%from_messages%;getMessages()'
+      - '%from_lang%;getLangSource()'
+      - '%to_name%;getTo().getSenderName()'
     conditions:
-    - "%ct_papiParse; {from_name}; luckperms_prefix% == vip execute vip"
+    - "%to_name% != %from_name% execute to"
+    - "%from_name% == %to_name%"
+    - "%luckperms_prefix% == vip execute from"
     actions:
-      vip:
+      to:
       - 'cancel_event: true'
-      - 'console_message: %ct_broadcast_[["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", true, true], ["", "to_vip", "{from_messages}", "to_vip", "to_vip", false, "", true, true], ["", "to_vip", "{from_messages}", "to_vip", "to_vip", false, "", true, true]]%'
+      from:
+      - 'cancel_event: true'
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", "{from_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", null, true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", null, true, true]]%'
 ```
 
 La sintaxis se explica en la seccion dedicada para [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot)
@@ -125,25 +122,26 @@ Es una expansion para PAPI integrada en ChatTranslator, a continuacion se explic
 Tener en cuenta:
 - CoT soporta sub {variables}
 - Todo lo que está {encerrado} son variables externas proporcionadas por CE o PAPI.
+- En placeholders como sendMessage y broadcast, apartir de la segunda sub lista, el nick y lang_target deberian ser nulos, ya que estos seran remplazados.
 
 Formato de cada grupo de formato en json:
 
-`['Nick', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, 'Codigo de idioma', Boolean color, Boolean PAPI]`
+`['Nick', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, 'Idioma original', 'Idioma destino', Boolean color, Boolean PAPI]`
 
 Otro ejemplo:
 
-`['Notch', 'from', 'Hello world', 'from', 'from', false, 'en', false, false]`
+`['Notch', 'from', 'Hello world', 'from', 'from', false, 'en', 'es', false, false]`
 
 Otro ejemplo un poco mas realista:
 
-`['Notch', '<%player_name%> %ct_messages%', 'Hello world', '%ct_lang_source%', '', false, 'en', false, false]`
+`['Notch', '<%player_name%> %ct_messages%', 'Hello world', '%ct_lang_source%', null, false, 'en', 'es', false, false]`
 
 Notese que se puede poner (in)directamente el formato.
 
 ### sendMessage
 sendMessage permite enviar un mensaje al destinario(Si no se cancela) y al destinario(Si no se cancela) a la vez.
 
-`%ct_sendMessage_[[remitente], [destinario]]%`
+`%ct_sendMessage; [[remitente], [destinario]]%`
 
 ### translate
 translate permite traducir un mensaje de un idioma de origen a un idioma de destino.
@@ -153,12 +151,12 @@ translate permite traducir un mensaje de un idioma de origen a un idioma de dest
 ### Función placeholder para broadcast personalizado
 Esta función permite transmitir mensajes personalizados a múltiples jugadores de una manera configurable. Se define mediante el siguiente placeholder:
 
-`%ct_broadcast_[[from], [to], [term]]%`
-from: Define el mensaje y sus detalles para el remitente.
-to: Define el mensaje y sus detalles para los destinatarios.
-term: Define el mensaje y sus detalles para una entidad específica (por ejemplo, la consola).
+`%ct_broadcast; [[from], [to], [term]]%`
+- from: Define el mensaje y sus detalles para el remitente.
+- to: Define el mensaje y sus detalles para los destinatarios.
+- term: Define el mensaje y sus detalles para una entidad específica (por ejemplo, la consola).
 
-Este enfoque brinda una forma flexible de transmitir mensajes con diferentes formatos y destinatarios, mientras aprovecha las capacidades de traducción y personalización proporcionadas por el plugin ChatTranslator.
+Este enfoque brinda una forma flexible de transmitir mensajes con diferentes formatos y destinatarios, mientras aprovecha las capacidades de traducción y personalización proporcionadas por ChT.
 
 ### getLang
 Para obtener el idioma de origen/destino, puedes utilizar: `%ct_getLang_<player_name>%`.
