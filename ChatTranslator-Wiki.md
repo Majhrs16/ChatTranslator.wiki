@@ -8,10 +8,10 @@ formats:
     toolTips:
     - "Aqui van los tooltips que se enviaran"
     sounds:
-    - "Aqui van los sonidos que se enviaran"
+    - "Aqui van los sonidos que se enviaran"; volumen; pitch(frecuencia)
 ```
 
-Incluso pueden estar vacíos, aunque sería un poco... xd.
+Incluso puedes eliminarlos, o dejarlos vacios aunque eso ulitmo seria un poco xd.
 
 ### Nombre del grupo del formato.
 Este nombre representa al grupo en si, y para usarlo, debe ser con CoT y utilizar exactamente el mismo nombre definido.
@@ -32,8 +32,8 @@ Variables locales:
 - `%ct_expand%` Expande horizontalmente hasta el maximo del ancho del chat(Se puede usar varias veces).
 - `%player_name%` Incluso sin PAPI, se remplazara por el nombre del remitente.
 - `$player_name$` Incluso sin PAPI, se remplazara por el nombre del destinario.
-- `%ct_messages%` Se remplazara por el mensaje original sin traducir.
-- `$ct_messages$` Se remplazara por el mensaje ya traducido.
+- `%ct_messages%` Se remplazara por el mensaje ya traducido o por defecto devolvera el mensaje original sin traducir.
+- `$ct_messages$` Se remplazara normalmente por el mensaje ya traducido.
 - `%ct_lang_source%` Se remplazara por el idioma del remitente.
 - `$ct_lang_target$` Se remplazara por el idioma del destinario.
 
@@ -47,7 +47,7 @@ Variables externas:
 formats:
   from:
     messages:
-    - "&cNo permitido chatear&f."
+    - "%cot_translate; es; $ct_lang_target$; &cNo permitido hablar&f."
 ```
 
 ### Chat al estilo clasico!
@@ -91,8 +91,13 @@ Para este ejemplo en concreto, se necesita unas cuantas dependencias:
   - Luckperms
 - Luckperms
 
+Para usar esta configuracion tal cual, debe de tener previamente 2 grupos en Luckperms:
+- default) 
+- vip) Hereda de default, y contiene el prefijo vip
+- owner) Hereda de vip, y contiene el prefijo owner
+
 ```yaml
-  Config_personalizada_ChT_from:
+  Config_personalizada_ChT:
     type: custom
     custom_event_data:
       event: majhrs16.cht.events.custom.Message
@@ -103,15 +108,20 @@ Para este ejemplo en concreto, se necesita unas cuantas dependencias:
       - '%from_lang%;getLangSource()'
       - '%to_name%;getTo().getSenderName()'
     conditions:
-    - "%to_name% != %from_name% execute to"
-    - "%from_name% == %to_name%"
-    - "%luckperms_prefix% == vip execute from"
+    - "'%luckperms_prefix%' != ''" # Evitar cualquier otro grupo, por ejemplo el default.
+    - "%to_name% != %from_name% execute to" # Cancelar cualquier destinario, debido a que puede duplicarse.
+    - "%from_name% == %to_name%" # En el caso de que sea remitente este evento..
+    - "%luckperms_prefix% == vip execute from_vip" # si es vip..
+    - "%luckperms_prefix% == owner execute from_owner" # o si es owner..
     actions:
       to:
       - 'cancel_event: true'
-      from:
+      from_vip:
       - 'cancel_event: true'
-      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", "{from_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", null, true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", null, true, true]]%'
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", "{from_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", null, true, true], [null, "to_console_vip", "{from_messages}", "to_console_vip", "to_console_vip", false, "{from_lang}", null, true, true]]%'
+      from_owner:
+      - 'cancel_event: true'
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_owner", "{from_messages}", "from_owner", "from_owner", false, "{from_lang}", "{from_lang}", true, true], [null, "to_owner", "{from_messages}", "to_owner", "to_owner", false, "{from_lang}", null, true, true], [null, "to_console_owner", "{from_messages}", "to_console_owner", "to_console_owner", false, "{from_lang}", null, true, true]]%'
 ```
 
 La sintaxis se explica en la seccion dedicada para [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot)
@@ -121,8 +131,8 @@ Es una expansion para PAPI integrada en ChatTranslator, a continuacion se explic
 
 Tener en cuenta:
 - CoT soporta sub {variables}
-- Todo lo que está {encerrado} son variables externas proporcionadas por CE o PAPI.
-- En placeholders como sendMessage y broadcast, apartir de la segunda sub lista, el nick y lang_target deberian ser nulos, ya que estos seran remplazados.
+- Todo lo que está {encerrado} son variables externas proporcionadas por CE(capturadas) o PAPI.
+- En placeholders como sendMessage y broadcast, a partir de la segunda sub lista, el nick y lang_target deberian ser nulos, ya que estos seran remplazados por el/cada destinario.
 
 Formato de cada grupo de formato en json:
 
@@ -136,14 +146,16 @@ Otro ejemplo un poco mas realista:
 
 `['Notch', '<%player_name%> %ct_messages%', 'Hello world', '%ct_lang_source%', null, false, 'en', 'es', false, false]`
 
-Notese que se puede poner (in)directamente el formato.
+Notese que:
+- Se puede poner (in)directamente el formato.
+- Se puede evitar los toolTips y/o sounds estableciendolos como nulos.
 
-### sendMessage
-sendMessage permite enviar un mensaje al destinario(Si no se cancela) y al destinario(Si no se cancela) a la vez.
+### Enviar un mensaje al remitente y destinario.
+sendMessage permite enviar un mensaje al remitente y al destinario a la vez(Si no se cancela ninguno antes) en formato JSON.
 
 `%cot_sendMessage; [[remitente], [destinario]]%`
 
-### translate
+### Traducir un texto.
 translate permite traducir un mensaje de un idioma de origen a un idioma de destino.
 
 `%cot_translate; <sourceLang>; <targetLang>; <mensaje>%`
@@ -158,5 +170,5 @@ Esta función permite transmitir mensajes personalizados a múltiples jugadores 
 
 Este enfoque brinda una forma flexible de transmitir mensajes con diferentes formatos y destinatarios, mientras aprovecha las capacidades de traducción y personalización proporcionadas por ChT.
 
-### getLang
+### Obtener el idioma de un jugador.
 Para obtener el idioma de origen/destino, puedes utilizar: `%cot_getLang_<player_name>%`.
