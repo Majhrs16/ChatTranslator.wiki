@@ -2,23 +2,24 @@ ChatTranslator API es una herramienta para desarrolladores que permite utilizar 
 
 ## Uso de la API
 
-Para utilizar la API de ChatTranslator, primero debes asegurarte de tener el complemento ChatTranslator instalado en tu servidor. Luego, puedes acceder a la API utilizando el siguiente código:
+Para utilizar la API de ChatTranslator, primero debes asegurarte de tener el complemento ChatTranslator instalado en tu servidor. Luego, puedes acceder a la API utilizando el siguiente código demostrativo y explicativo:
 
 ```java
-import majhrs16.ct.translator.API.API;
+import majhrs16.ct.translator.ChatTranslatorAPI;
+import org.bukkit.Bukkit;
 
-API API = new API();
-```
-
-Aun que se recomienda definir y asignar la instancia en la clase en vez de en la funcion, solo por optimizacion :)
-
-```java
 class Ejemplo {
-    private API API = new API();
+    private ChatTranslatorAPI API_static   = ChatTranslatorAPI.Static;
+    private ChatTranslatorAPI API_instance = new ChatTranslatorAPI();
 
-    ...
+    public Ejemplo() {
+        API_static.getLang(Bukkit.getConsoleSender());               // Obtener el idioma de la consola atravez de instancia global.
+        API_instance.getLang(Bukkit.getConsoleSender());             // Obtener el idioma de la consola atravez de instancia.
+        ChatTranslatorAPI.Static.getLang(Bukkit.getConsoleSender()); // Obtener el idioma de la consola estaticamente.
+    }
 }
 ```
+
 
 ### Obtener el idioma de un jugador:
 
@@ -26,7 +27,7 @@ class Ejemplo {
 String lang = API.getLang(CommandSender player_o_consola);
 ```
 
-Esta función te permite obtener el idioma del jugador o consola pasado como argumento. Si el jugador/consola no tiene un idioma configurado, se intentara usar el idioma de su Minecraft SOLO si esta instalado PAPI, sino se utilizará el idioma predeterminado definido en la configuración del plugin.
+    Esta función te permite obtener el idioma del jugador o consola pasado como argumento. Si el jugador no tiene un idioma configurado, se intentara usar el idioma de su Minecraft, para la consola se usara el uuid guardado en config.yml para intentar obtener el idioma del almacenamiento. Pero en los 2 casos sino se encuentra, utilizará el idioma predeterminado definido en la configuración del plugin.
 
 ### Enviar un mensaje traducido a varios jugadores:
 
@@ -34,62 +35,104 @@ Esta función te permite enviar un mensaje personalizado al remitente y a los de
 
 1. `broadcast(List<Message> messages)`
 
-   Esta variante te permite enviar un mensaje a una lista de mensajes destinatarios personalizados. El parámetro `messages` es una lista de objetos de la clase `Message`, cada uno representando un destinatario diferente, Tambien cada uno contiene el remitente(Father). y Puedes personalizar cada destinatario utilizando los metodos de la clase `Message` y agregarlos a la lista `messages`. Luego, la función se encargará de enviar el mensaje original para traducirlo(Opcional) al remitente y a cada uno de los destinatarios de la lista.
+    Esta variante permite enviar un broadcast a todos los remitentes/destinarios dentro del parametro messages. Este ultimo es una lista de remitentes(Pueden ser todos iguales), cada uno con su propio destinario.
 
-   Ejemplo de uso:
+    Ejemplo de uso:
 
 ```java
-Message from = new Message(...); // Crear el mensaje original
-	from.setMessageFormat("%ct_messages%"); // NO traducir el mensaje para el remitente.
+List<Message> froms = new ArrayList<>();
 
-List<Message> tos = new ArrayList<>();
+String mensaje = "Hola";
+
+Message from = new Message(...); // Crear el mensaje original
+	from.setMessageFormat("%ct_messages%");
+	from.setMessages(mensaje);
+	from.setLangSource("es");
+	from.setLangTarget("es"); // NO traducir el mensaje para el remitente.
+
 Message destinario1 = new Message(); // Crear el mensaje personalizado para el destinario 1
-	destinario1.setFather(from);
-	destinario1.setMessageFormat("$ct_messages$"); // Si traducir el mensaje para el destinario 1.
-tos.add(destinario1);
+	destinario1.setMessageFormat("$ct_messages$");
+	destinario.setMessages(mensaje); // Quiero aclarar que cada objeto Message puede traducir y enviar mensajes personalizados independientemente del from y viceversa.
+	destinario1.setLangSource("es");
+	destinario1.setLangTarget("en"); // Si traducir el mensaje para el destinario 1.
+from.setTo(destinario1);
+tos.add(from.clone());
+from.setCancelledThis(true); // Esto es para evitar multiplicar el mensaje por cada destinario, pero vamos a ignorarlo ;)
 
 Message destinario2 = new Message(from, ...); // Crear el mensaje personalizado para el destinario 2
-tos.add(destinario2);
+from.setTo(destinario2);
+tos.add(from.clone());
 
-API.broadcast(tos); // Enviar los mensajes personalizados a el remitente y destinatarios.
+API.broadcast(from); // Enviar los mensajes personalizados a los remitentes y destinatarios.
+// Es importante recalcar que como no hubo ningun control de cancelamiento del from, enviarlo asi es erroneo, ya que solo multiplicara el mensaje por cada jugador destinario. Para solucionar esto se debe cancelar tras el primer uso del from o usar el mismo metodo base pero completo.
+```
+
+1.2. `broadcast(List<Message> messages, Consumer<Message> preBroadcastAction)`
+     Esta variante de la anterior, permite controlar a donde se enviara cada message from usando un lambda. De esta forma, se podria usar para controlar mejor el cancelamiento de cada from de forma automatica usando el siguiente codigo de ejemplo.
+
+```java
+API.broadcast(froms, from -> {
+    majhrs16.cht.util.ChatLimiter.chat.add(from); // Se podria llamar directamente a API.sendMessage pero no tendria ningun control de spam...
+    from.setCancelledThis(true);
+});
 ```
 
 2. `broadcast(Message to_model)`
 
-   Esta variante es similar a la anterior. Te permite enviar un mensaje a todos los jugadores mas facilmente. El parámetro `to_model` es un modelo de mensaje que se enviará a todos los jugadores online. La función se encargará de clonar inicialmente el mensaje modelo y luego modificarlo en función de cada jugador antes de enviarlo.
+   Esta variante es similar a la primera. Te permite enviar un mensaje a todos los jugadores mas facilmente. El parámetro `to_model` es un modelo de mensaje que se enviará a todos los jugadores online. La función se encargará de clonar inicialmente el mensaje modelo y luego modificarlo en función de cada jugador antes de enviarlo, ademas de cancelar cada from tras su primer uso para evitar multiplicaciones inesperadas.
 
    **Ejemplo de uso:**
 
-   ```java
-   Message from = new Message(...); // Crear el mensaje para el remitente.
-   Message to_model = new Message(from, ...); // Crear el mensaje modelo para los destinarios.
-   API.broadcast(to_model); // Enviar el mensaje de cada objeto Message a todos los jugadores en línea(Incluyendo from) usando el mensaje modelo.
-   ```
+    ```java
+    Message to_model = new Message(...); // Crear el mensaje modelo para los destinarios.
+    Message from = new Message(...); // Crear el mensaje para el remitente.
+        from.setTo(to_model);
+    API.broadcast(from); // Enviar el mensaje de cada objeto Message a todos los jugadores en línea(Incluyendo from) usando el mensaje modelo.
+    ```
 
-En ambos casos, los mensajes se enviarán a los destinatarios especificados con sus respectivas traducciones y personalizaciones.
+Y ya por ultimo:
+
+2.1. `broadcast(Message from, Consumer<List<Message>> preBroadcastAction)`
+     Esta variante de la anterior, permite ejecutar acciones antes de llamar al broadcast base, permitiendo la oportunidad de agregar por ejemplo el message de la consola u otras acciones. Ejemplo:
+
+```java
+Message from_console = to_model.clone();
+	Message console  = util.createChat(Bukkit.getConsoleSender(), mensaje, from_lang, API.getLang(Bukkit.getConsoleSender()), "console"); // Mas tarde explicare como usar util.createChat...
+
+	from_console.setTo(console.getTo()); // Une el from del to_model con el to del from_console.
+	from_console.setCancelledThis(true); // Evitar duplicacion para el remitente de la consola(Osea la misma consola).
+
+API.broadcast(to_model, froms -> froms.add(from_console)); // Tener en cuenta que deberia de preconfigurarse el from_console fuera del lambda para evitar bugs.
+```
+
+En todos los casos, los mensajes se enviarán a los remitentes y destinatarios especificados con sus respectivas traducciones y personalizaciones.
 
 ### Establecer el idioma de un jugador:
 
 ```java
-void setLang(CommandSender player_o_consola, String lang);
+void setLang(Object CommandSender_o_offlinePlayer, String lang);
 ```
 
-Este método te permite establecer el idioma de un jugador específico. Puedes utilizarlo para cambiar el idioma de un jugador en tiempo real o para configurar manualmente el idioma de un jugador antes de enviarle un mensaje traducido.
+Este método te permite establecer el idioma de un jugador en específico tanto fuera como en linea o de la consola.
 
 Parámetros:
-- `player_o_consola`: El jugador o consola al que se le establecerá el idioma.
+- `CommandSender_o_offlinePlayer`: El jugador(online o offline) o consola al que se le establecerá el idioma.
 - `lang`: El idioma que deseas establecer. Debe ser un código de idioma válido, por ejemplo, "es" para español, "en" para inglés, etc.
 
 **Ejemplo de uso:**
 
 ```java
-Player player = ... // Obtener el jugador al que se le establecerá el idioma
-String lang = "es"; // Idioma español
+Player player = ...        // Obtener el jugador al que se le establecerá el idioma
+String lang = "es";        // Idioma español
 API.setLang(player, lang); // Establecer el idioma del jugador
 
-CommandSender consola = ... // Obtener el jugador al que se le establecerá el idioma
-String lang = "es"; // Idioma español
+CommandSender consola = ... // Obtener la consola al que se le establecerá el idioma
+String lang = "en";         // Idioma ingles
 API.setLang(consola, lang); // Establecer el idioma del jugador
+
+OfflinePlayer player = ... // Obtener el jugador offline al que se le establecerá el idioma
+String lang = "auto";         // Idioma automatico
+API.setLang(player, lang); // Establecer el idioma del jugador
 ```
 
 Con este método, puedes asegurarte de que cada jugador o la consola tenga el idioma correcto configurado y recibir mensajes traducidos en su idioma preferido.
@@ -101,37 +144,36 @@ La clase `Message` es un un evento custom que te permite construir y manipular m
 ### Constructores
 
 ```java
-Message(); // Por defecto no estara cancelado pero estara totalmente vacio.
+Message(); // Por defecto estara totalmente vacio.
 
 Message(
-	Message father,
+	Message to,
 	CommandSender sender,
-	String message_format,
+	String messageFormat,
 	String messages,
-	String tool_tips,
+	String toolTips,
 	String sounds,
 	Boolean isCancelled,
-
-	String lang,
-
+	String langSource,
+	String langTarget,
 	Boolean color,
-	Boolean format_papi
+	Boolean formatPAPI
 );
 ```
 
 ### Métodos de configuración del mensaje
 
 ```java
-void setMessageFormat(String message_format);
-void setMessages(String messages);
-void setToolTips(String tool_tips);
-void setSounds(String sounds);
-void setCancelled(Boolean isCancelled);
-
-void setLang(String lang);
-
-void setFormatMessage(Boolean format_papi);
-void setColorPersonalized(Boolean color);
+void setTo(Message to)
+void setSender(CommandSender sender)
+void setMessageFormat(String messageFormat)
+void setMessages(String messages)
+void setToolTips(String toolTips)
+void setSounds(String sounds)
+void setLangSource(String lang)
+void setLangTarget(String lang)
+void setFormatPAPI(Boolean formatPAPI)
+void setColor(Boolean color)
 ```
 
 Estos métodos te permiten configurar diferentes aspectos del mensaje:
@@ -141,23 +183,25 @@ Estos métodos te permiten configurar diferentes aspectos del mensaje:
 - `setToolTips`: Establece los tooltips para el mensaje.
 - `setSounds`: Establece los sonidos asociados al mensaje.
 - `setCancelled`: Indica si el mensaje se mostrará o no.
-- `setLang`: Establece el idioma del mensaje.
-- `setFormatMessage`: Indica si se utilizará PlaceholderAPI para formatear el mensaje.
-- `setColorPersonalized`: Indica si se mantendrán los colores personalizados del jugador en el mensaje.
+- `setLangSource`: Establece el idioma origen del mensaje.
+- `setLangTarget`: Establece el idioma destino del mensaje.
+- `setFormatPAPI`: Indica si se utilizará PlaceholderAPI para formatear el mensaje.
+- `setColord`: Indica si se mantendrán los colores personalizados del jugador en el mensaje.
 
 ### Métodos de obtención del mensaje
 
 ```java
-String getMessageFormat();
-String getMessages();
-String getToolTips();
-String getSounds();
-Boolean isCancelled();
-
-String getLang();
-
-Boolean getFormatMessage();
-Boolean getColorPersonalized();
+Message getTo()
+CommandSender getSender()
+String getSenderName()
+String getMessageFormat()
+String getMessages()
+String getToolTips()
+String getSounds()
+String getLangSource()
+String getLangTarget()
+Boolean getFormatPAPI()
+Boolean getColor()
 ```
 
 Estos métodos te permiten obtener los valores actuales de los atributos del mensaje.
@@ -189,7 +233,7 @@ El método `valueOf` es una función estática que te permite crear una instanci
 El parámetro `data` debe ser una cadena de datos en formato JSON que contenga la información necesaria para construir el mensaje. La cadena debe estar en el siguiente formato:
 
 ```json
-["player_name", "message_format", "messages", "tool_tips", "sounds", "isCancelled", "lang", "color", "format_papi"]
+["player_name", "message_format", "messages", "tool_tips", "sounds", "is_cancelled", "lang_source", "lang_target", "color", "format_papi"]
 ```
 
 - `player_name`: El nombre del jugador al que se enviará el mensaje.
@@ -198,7 +242,8 @@ El parámetro `data` debe ser una cadena de datos en formato JSON que contenga l
 - `tool_tips`: Los tooltips asociados al mensaje.
 - `sounds`: Los sonidos asociados al mensaje.
 - `isCancelled`: Un valor booleano que indica si el mensaje se mostrará o no.
-- `lang`: El idioma del mensaje.
+- `lang_source`: El idioma origen del mensaje.
+- `lang_target`: El idioma destino del mensaje.
 - `color`: Un valor booleano que indica si se mantendrán los colores personalizados del jugador en el mensaje.
 - `format_papi`: Un valor booleano que indica si se utilizará PlaceholderAPI para formatear el mensaje.
 
