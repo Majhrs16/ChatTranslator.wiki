@@ -27,17 +27,15 @@ class Ejemplo {
 String lang = API.getLang(CommandSender player_o_consola);
 ```
 
-    Esta función te permite obtener el idioma del jugador o consola pasado como argumento. Si el jugador no tiene un idioma configurado, se intentara usar el idioma de su Minecraft, para la consola se usara el uuid guardado en config.yml para intentar obtener el idioma del almacenamiento. Pero en los 2 casos sino se encuentra, utilizará el idioma predeterminado definido en la configuración del plugin.
+Esta función te permite obtener el idioma del jugador o consola pasado como argumento. Si el jugador no tiene un idioma configurado, se intentara usar el idioma de su Minecraft, para la consola se usara el uuid guardado en config.yml para intentar obtener el idioma del almacenamiento. Pero en los 2 casos sino se encuentra, utilizará el idioma predeterminado definido en la configuración del plugin.
 
 ### Enviar un mensaje traducido a varios jugadores:
 
 Esta función te permite enviar un mensaje personalizado al remitente y a los destinarios al mismo tiempo. Existen dos variantes del método `broadcast` con diferentes usos:
 
-1. `broadcast(List<Message> messages)`
+1.0. `broadcast(List<Message> messages)`
 
-    Esta variante permite enviar un broadcast a todos los remitentes/destinarios dentro del parametro messages. Este ultimo es una lista de remitentes(Pueden ser todos iguales), cada uno con su propio destinario.
-
-    Ejemplo de uso:
+   Esta variante permite enviar un broadcast a todos los remitentes/destinarios dentro del parametro messages. Este ultimo es una lista de remitentes(Pueden ser todos iguales), cada uno con su propio destinario. Ejemplo de uso:
 
 ```java
 List<Message> froms = new ArrayList<>();
@@ -67,8 +65,9 @@ API.broadcast(from); // Enviar los mensajes personalizados a los remitentes y de
 // Es importante recalcar que como no hubo ningun control de cancelamiento del from, enviarlo asi es erroneo, ya que solo multiplicara el mensaje por cada jugador destinario. Para solucionar esto se debe cancelar tras el primer uso del from o usar el mismo metodo base pero completo.
 ```
 
-1.2. `broadcast(List<Message> messages, Consumer<Message> preBroadcastAction)`
-     Esta variante de la anterior, permite controlar a donde se enviara cada message from usando un lambda. De esta forma, se podria usar para controlar mejor el cancelamiento de cada from de forma automatica usando el siguiente codigo de ejemplo.
+1.1. `broadcast(List<Message> messages, Consumer<Message> preBroadcastAction)`
+
+   Esta variante de la anterior, permite controlar a donde se enviara cada message from usando un lambda. De esta forma, se podria usar para controlar mejor el cancelamiento de cada from de forma automatica usando el siguiente codigo de ejemplo.
 
 ```java
 API.broadcast(froms, from -> {
@@ -77,23 +76,24 @@ API.broadcast(froms, from -> {
 });
 ```
 
-2. `broadcast(Message to_model)`
+2.0. `broadcast(Message to_model)`
 
    Esta variante es similar a la primera. Te permite enviar un mensaje a todos los jugadores mas facilmente. El parámetro `to_model` es un modelo de mensaje que se enviará a todos los jugadores online. La función se encargará de clonar inicialmente el mensaje modelo y luego modificarlo en función de cada jugador antes de enviarlo, ademas de cancelar cada from tras su primer uso para evitar multiplicaciones inesperadas.
 
-   **Ejemplo de uso:**
+**Ejemplo de uso:**
 
-    ```java
-    Message to_model = new Message(...); // Crear el mensaje modelo para los destinarios.
-    Message from = new Message(...); // Crear el mensaje para el remitente.
-        from.setTo(to_model);
-    API.broadcast(from); // Enviar el mensaje de cada objeto Message a todos los jugadores en línea(Incluyendo from) usando el mensaje modelo.
-    ```
+```java
+Message to_model = new Message(...); // Crear el mensaje modelo para los destinarios.
+Message from = new Message(...); // Crear el mensaje para el remitente.
+    from.setTo(to_model);
+API.broadcast(from); // Enviar el mensaje de cada objeto Message a todos los jugadores en línea(Incluyendo from) usando el mensaje modelo.
+```
 
 Y ya por ultimo:
 
 2.1. `broadcast(Message from, Consumer<List<Message>> preBroadcastAction)`
-     Esta variante de la anterior, permite ejecutar acciones antes de llamar al broadcast base, permitiendo la oportunidad de agregar por ejemplo el message de la consola u otras acciones. Ejemplo:
+
+   Esta variante de la anterior, permite ejecutar acciones antes de llamar al broadcast base, permitiendo la oportunidad de agregar por ejemplo el message de la consola u otras acciones. Ejemplo:
 
 ```java
 Message from_console = to_model.clone();
@@ -145,7 +145,9 @@ La clase `Message` es un un evento custom que te permite construir y manipular m
 
 ```java
 Message(); // Por defecto estara totalmente vacio.
+```
 
+```java
 Message(
 	Message to,
 	CommandSender sender,
@@ -177,7 +179,7 @@ void setColor(Boolean color)
 ```
 
 Estos métodos te permiten configurar diferentes aspectos del mensaje:
-
+- `setTo`: Establece el destinario para este remitente.
 - `setMessageFormat`: Establece el formato del mensaje principal.
 - `setMessages`: Establece el contenido del mensaje.
 - `setToolTips`: Establece los tooltips para el mensaje.
@@ -186,7 +188,7 @@ Estos métodos te permiten configurar diferentes aspectos del mensaje:
 - `setLangSource`: Establece el idioma origen del mensaje.
 - `setLangTarget`: Establece el idioma destino del mensaje.
 - `setFormatPAPI`: Indica si se utilizará PlaceholderAPI para formatear el mensaje.
-- `setColord`: Indica si se mantendrán los colores personalizados del jugador en el mensaje.
+- `setColor`: Indica si se mantendrán los colores personalizados del jugador en el mensaje.
 
 ### Métodos de obtención del mensaje
 
