@@ -47,7 +47,7 @@ Variables externas:
 formats:
   from:
     messages:
-    - "%cot_translate; es; $ct_lang_target$; &cNo permitido hablar&f."
+    - "%cot_translate; es; %ct_lang_source%; &cNo permitido hablar&f."
 ```
 
 ### Chat al estilo clasico!
