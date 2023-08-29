@@ -1,4 +1,4 @@
-ChatTranslator API es una herramienta para desarrolladores que permite utilizar la funcionalidad del complemento ChatTranslator en otros complementos de Bukkit/Spigot. Con esta API, podrás traducir mensajes de chat en tiempo real y personalizar el formato de los mensajes para adaptarlos a las necesidades de tu servidor.
+ChatTranslatorAPI es una herramienta para desarrolladores que permite utilizar la funcionalidad del complemento ChatTranslator en otros complementos de Bukkit/Spigot. Con esta API, podrás traducir mensajes de chat en tiempo real y personalizar el formato de los mensajes para adaptarlos a las necesidades de tu servidor.
 
 ## Uso de la API
 
@@ -27,7 +27,7 @@ class Ejemplo {
 String lang = API.getLang(CommandSender player_o_consola);
 ```
 
-Esta función te permite obtener el idioma del jugador o consola pasado como argumento. Si el jugador no tiene un idioma configurado, se intentara usar el idioma de su Minecraft, para la consola se usara el uuid guardado en config.yml para intentar obtener el idioma del almacenamiento. Pero en los 2 casos sino se encuentra, utilizará el idioma predeterminado definido en la configuración del plugin.
+Esta función te permite obtener el idioma del jugador o consola pasado como argumento. Si el jugador no tiene un idioma configurado, se intentara usar el idioma de su Minecraft. Para la consola se usara el uuid guardado en config.yml para intentar obtener el idioma del almacenamiento. Pero en los 2 casos sino se encuentra, utilizará el idioma predeterminado definido en la configuración del plugin.
 
 ### Enviar un mensaje traducido a varios jugadores:
 
@@ -45,34 +45,32 @@ String mensaje = "Hola";
 Message from = new Message(...); // Crear el mensaje original
 	from.setMessageFormat("%ct_messages%");
 	from.setMessages(mensaje);
-	from.setLangSource("es");
+	from.setLangSource("es"); // NO traducir el mensaje para el remitente.
 	from.setLangTarget("es"); // NO traducir el mensaje para el remitente.
 
 Message destinario1 = new Message(); // Crear el mensaje personalizado para el destinario 1
 	destinario1.setMessageFormat("$ct_messages$");
-	destinario.setMessages(mensaje); // Quiero aclarar que cada objeto Message puede traducir y enviar mensajes personalizados independientemente del from y viceversa.
-	destinario1.setLangSource("es");
+	destinario1.setMessages(mensaje); // Quiero aclarar que cada objeto Message puede traducir y enviar mensajes personalizados independientemente del from y viceversa.
+	destinario1.setLangSource("es"); // Si traducir el mensaje para el destinario 1.
 	destinario1.setLangTarget("en"); // Si traducir el mensaje para el destinario 1.
 from.setTo(destinario1);
-tos.add(from.clone());
-from.setCancelledThis(true); // Esto es para evitar multiplicar el mensaje por cada destinario, pero vamos a ignorarlo ;)
+froms.add(from.clone());
+from.setCancelledThis(true); // Esto es vital para evitar multiplicar el mensaje por cada destinario.
 
 Message destinario2 = new Message(from, ...); // Crear el mensaje personalizado para el destinario 2
 from.setTo(destinario2);
-tos.add(from.clone());
+froms.add(from.clone());
 
 API.broadcast(from); // Enviar los mensajes personalizados a los remitentes y destinatarios.
-// Es importante recalcar que como no hubo ningun control de cancelamiento del from, enviarlo asi es erroneo, ya que solo multiplicara el mensaje por cada jugador destinario. Para solucionar esto se debe cancelar tras el primer uso del from o usar el mismo metodo base pero completo.
 ```
 
 1.1. `broadcast(List<Message> messages, Consumer<Message> preBroadcastAction)`
 
-   Esta variante de la anterior, permite controlar a donde se enviara cada message from usando un lambda. De esta forma, se podria usar para controlar mejor el cancelamiento de cada from de forma automatica usando el siguiente codigo de ejemplo.
+   Esta variante de la anterior, permite controlar a donde se enviara cada message from usando un lambda. Ejemplo:
 
 ```java
 API.broadcast(froms, from -> {
     majhrs16.cht.util.ChatLimiter.chat.add(from); // Se podria llamar directamente a API.sendMessage pero no tendria ningun control de spam...
-    from.setCancelledThis(true);
 });
 ```
 
@@ -86,6 +84,7 @@ API.broadcast(froms, from -> {
 Message to_model = new Message(...); // Crear el mensaje modelo para los destinarios.
 Message from = new Message(...); // Crear el mensaje para el remitente.
     from.setTo(to_model);
+
 API.broadcast(from); // Enviar el mensaje de cada objeto Message a todos los jugadores en línea(Incluyendo from) usando el mensaje modelo.
 ```
 
@@ -250,5 +249,78 @@ El parámetro `data` debe ser una cadena de datos en formato JSON que contenga l
 - `format_papi`: Un valor booleano que indica si se utilizará PlaceholderAPI para formatear el mensaje.
 
 Este método te permite cargar mensajes previamente guardados y utilizarlos como modelos para enviar mensajes personalizados a los jugadores.
+
+## Clase util:
+
+Primero que nada, todos los metodos de esta clase son estaticos.
+
+### Obtener la version del servidor.
+
+```java
+double util.getMinecraftVersion();
+```
+
+Este devolvera la version base como un double, por ejemplo 1.16, 1.8, 1.7, etc.
+
+### Comprobar si existe y si es true una config booleana.
+
+```java
+boolean util.IF(FileConfiguration cfg, String path);
+```
+
+### Lanzar excepcion junto con un texto si el idioma no esta soportado.
+
+```java
+void assertLang(String lang, String text);
+```
+
+O tambien se puede llamar sin el text pero sera: `"El lenguaje '" + lang + "' no esta soportado."`:
+
+```java
+void assertLang(String lang);
+```
+
+### Obtener un Message por defecto para espanol e ideal para consola.
+
+Metodo:
+```java
+public static Message getDataConfigDefault() {
+	Message from = new Message();
+		from.setTo(null); // Necesario para evitar crashes.
+		from.setSender(Bukkit.getConsoleSender());
+		from.setMessageFormat("%ct_messages%");
+		from.setLangSource("es");
+		from.setLangTarget(ChatTranslatorAPI.getInstance().getLang(Bukkit.getConsoleSender()));
+		from.setColor(true);
+		from.setFormatPAPI(false);
+
+	return from;
+}
+```
+
+Uso para otro sender:
+```java
+Message from = util.getDataConfigDefault();
+from.setSender(Player);
+from.setLangTarget(API.getLang(Player));
+```
+
+### Crear chat pre definido en config.yml.
+
+```java
+Message createChat(CommandSender sender, String messages, String langSource, String langTarget, String path)
+```
+
+A este punto, se deberia de entender todos los argumentos excepto `path`. Este ultimo sirve para acceder al grupo de formato solo nombrandolo sin el from_ ni to_. Este metodo se encarga de crear el from y to necesario para ser usado en broadcast.
+
+### Ajustar un texto.
+
+Pensandolo bien, este metodo no deberia estar aqui . . .
+
+Recorta un texto hasta cierta cantidad maxima de caracteres, si se supera se agrega otra linea y asi sucesivamente.
+
+```java
+String wrapText(String text, int maxLength);
+```
 
 ---
