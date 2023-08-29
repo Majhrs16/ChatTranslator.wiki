@@ -83,6 +83,17 @@ show-native-chat:
   clear-recipients: false
 ```
 
+### Soporte parcial para DiscordSRV.
+
+```yaml
+formats:
+  # El formato que quieras
+
+show-native-chat:
+  cancel-event: false
+  clear-recipients: true
+```
+
 ### Chat condicionado(Avanzado)
 Para este ejemplo en concreto, se necesita unas cuantas dependencias:
 - ConditionalEvents
