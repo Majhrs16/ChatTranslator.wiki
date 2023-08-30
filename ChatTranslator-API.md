@@ -260,7 +260,7 @@ Primero que nada, todos los metodos de esta clase son estaticos.
 double util.getMinecraftVersion();
 ```
 
-Este devolvera la version base como un double, por ejemplo 1.16, 1.8, 1.7, etc.
+Este devolvera la version como un double pero sin el primer `1.`, por ejemplo 16.5, 8.8, 7.10, etc.
 
 ### Comprobar si existe y si es true una config booleana.
 
