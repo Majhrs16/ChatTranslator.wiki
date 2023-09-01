@@ -119,13 +119,12 @@ Para usar esta configuracion tal cual, debe de tener previamente 2 grupos en Luc
       - '%from_lang%;getLangSource()'
       - '%to_name%;getTo().getSenderName()'
     conditions:
-    - "'%luckperms_prefix%' != ''" # Evitar cualquier otro grupo, por ejemplo el default.
-    - "%to_name% != %from_name% execute to" # Cancelar cualquier destinario, debido a que puede duplicarse.
-    - "%from_name% == %to_name%" # En el caso de que sea remitente este evento..
-    - "%luckperms_prefix% == vip execute from_vip" # si es vip..
-    - "%luckperms_prefix% == owner execute from_owner" # o si es owner..
+    - "'%luckperms_prefix%' != ''"                     # Evitar cualquier otro rango default.
+    - "%to_name% == CONSOLE execute console"           # Cancelar la consola para evitar duplicaciones.
+    - "%luckperms_prefix% == vip execute from_vip"     # Si el rango es vip del from, mostrar el chat vip.
+    - "%luckperms_prefix% == owner execute from_owner" # Si el rango es owner del from, mostrar el chat owner.
     actions:
-      to:
+      console:
       - 'cancel_event: true'
       from_vip:
       - 'cancel_event: true'
