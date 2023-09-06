@@ -139,7 +139,7 @@ Para usar esta configuracion tal cual, debe de tener previamente 3 grupos en Luc
 
       from_owner:
       - 'cancel_event: true'
-      - 'console_message: %cot_broadcast; [["{from_name}", "from_owner", "{from_messages}", "from_owner", null, false, "{from_lang}", "{from_lang}", true, true], [null, "to_owner", "{from_messages}", "to_owner", null, false, "{from_lang}", null, true, true], [null, "to_console_owner", "{from_messages}", "to_console_owner", null, false, "{from_lang}", null, true, true]]%''
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_owner", "{from_messages}", "from_owner", null, false, "{from_lang}", "{from_lang}", true, true], [null, "to_owner", "{from_messages}", "to_owner", null, false, "{from_lang}", null, true, true], [null, "to_console_owner", "{from_messages}", "to_console_owner", null, false, "{from_lang}", null, true, true]]%'
 ```
 
 La sintaxis se explica en la seccion dedicada para [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot)
