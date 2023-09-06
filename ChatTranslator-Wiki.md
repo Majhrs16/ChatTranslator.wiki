@@ -102,13 +102,13 @@ Para este ejemplo en concreto, se necesita unas cuantas dependencias:
   - Luckperms
 - Luckperms
 
-Para usar esta configuracion tal cual, debe de tener previamente 2 grupos en Luckperms:
-- default) 
+Para usar esta configuracion tal cual, debe de tener previamente 3 grupos en Luckperms:
+- default) Contiene el prefijo user
 - vip) Hereda de default, y contiene el prefijo vip
 - owner) Hereda de vip, y contiene el prefijo owner
 
 ```yaml
-  Config_personalizada_ChT:
+  ConfigPersonalizada_CT_CE:
     type: custom
     custom_event_data:
       event: majhrs16.cht.events.custom.Message
@@ -117,21 +117,29 @@ Para usar esta configuracion tal cual, debe de tener previamente 2 grupos en Luc
       - '%from_name%;getSenderName()'
       - '%from_messages%;getMessages()'
       - '%from_lang%;getLangSource()'
+      - '%from_isCancelled%;isCancelled()'
+
       - '%to_name%;getTo().getSenderName()'
+      - '%to_lang%;getTo().getLangTarget()'
+    
     conditions:
-    - "'%luckperms_prefix%' != ''"                     # Evitar cualquier otro rango default.
-    - "%to_name% == CONSOLE execute console"           # Cancelar la consola para evitar duplicaciones.
-    - "%luckperms_prefix% == vip execute from_vip"     # Si el rango es vip del from, mostrar el chat vip.
-    - "%luckperms_prefix% == owner execute from_owner" # Si el rango es owner del from, mostrar el chat owner.
+    - "%luckperms_prefix% != user"                            # Evitar controlar al rango default con prefijo user.
+    - "%from_isCancelled% == true execute cancel_from_and_to" # Si el remitente está cancelado, cancelar el evento para tambien el destinario.
+    - "%to_name% == CONSOLE execute cancel_from_and_to"       # Si el destinatario es la consola, cancelar el evento para el remitente y destinario.
+    - "%luckperms_prefix% == vip execute from_vip"            # Si el rango del remitente es vip, hacer broadcast.
+    - "%luckperms_prefix% == owner execute from_owner"        # Si el rango del remitente es owner, hacer broadcast.
+
     actions:
-      console:
+      cancel_from_and_to:
       - 'cancel_event: true'
+
       from_vip:
       - 'cancel_event: true'
-      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", "{from_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", null, true, true], [null, "to_console_vip", "{from_messages}", "to_console_vip", "to_console_vip", false, "{from_lang}", null, true, true]]%'
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", null, false, "{from_lang}", "{from_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", null, false, "{from_lang}", null, true, true], [null, "to_console_vip", "{from_messages}", "to_console_vip", null, false, "{from_lang}", null, true, true]]%'
+
       from_owner:
       - 'cancel_event: true'
-      - 'console_message: %cot_broadcast; [["{from_name}", "from_owner", "{from_messages}", "from_owner", "from_owner", false, "{from_lang}", "{from_lang}", true, true], [null, "to_owner", "{from_messages}", "to_owner", "to_owner", false, "{from_lang}", null, true, true], [null, "to_console_owner", "{from_messages}", "to_console_owner", "to_console_owner", false, "{from_lang}", null, true, true]]%'
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_owner", "{from_messages}", "from_owner", null, false, "{from_lang}", "{from_lang}", true, true], [null, "to_owner", "{from_messages}", "to_owner", null, false, "{from_lang}", null, true, true], [null, "to_console_owner", "{from_messages}", "to_console_owner", null, false, "{from_lang}", null, true, true]]%''
 ```
 
 La sintaxis se explica en la seccion dedicada para [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot)
