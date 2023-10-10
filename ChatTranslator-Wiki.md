@@ -1,45 +1,52 @@
 ## Grupo de formato de chat.
-Los "Grupos de formatos de chats" son increiblemente utiles y flexibles gracias a su modularidad, No dependen de su estructura tipica, como por ejemplo:
+Los "Grupos de formatos de chats" son increiblemente utiles y flexibles gracias a su modularidad. No dependen de su estructura tipica, como por ejemplo:
 ```yaml
 formats:
   NombreDelGrupo:
     messages:
-    - "Aqui van los mensajes que se enviaran"
+    - '{"text": "Aqui van los formatos de mensajes JSON que se enviaran"}'
+    - "#00FF00 Aqui van los formatos de mensajes que se enviaran"
+
     toolTips:
     - "Aqui van los tooltips que se enviaran"
+
     sounds:
     - "Aqui van los sonidos que se enviaran"; volumen; pitch(frecuencia)
 ```
 
-Incluso puedes eliminarlos, o dejarlos vacios aunque eso ulitmo seria un poco xd.
+Incluso puedes eliminarlos.
 
-### Nombre del grupo del formato.
-Este nombre representa al grupo en si, y para usarlo, debe ser con CoT y utilizar exactamente el mismo nombre definido.
+### Nombre del grupo de formato.
+Este nombre representa al grupo en si, y para usarlo personalizadamente, debe ser con CoreTranslator y utilizar exactamente el mismo nombre definido.
 
-### formats.toolTips
-Este se traducira siempre y cuando sea diferente el idioma entre el remitente y destinario. Pero al mismo tiempo tendras igualmente acceso a las variables(BETA).
+### ToolTips
+Este se traducira siempre y cuando sea diferente el idioma entre el remitente y destinario. Pero al mismo tiempo tendras igualmente acceso a las variables.
+
+--- 
 
 ## Variables locales y externas.
 Hay que tener en cuenta unas cosas importantes:
-- Estos 2 tipos de variable se pueden acceder desde tooltips y mensajes entre destinario y remitente.
-  - Las modernas `$variables$` seran del destinario tanto para PAPI como para las locales.
-  - Las `%variables%` clasicas seran del remitente tanto para PAPI como para las locales.
-- No importa las MAYUS o minusculas, siempre se procesaran(A peticion de DracoHero).
+- Estos 2 tipos de variable se pueden acceder desde tooltips y formato de mensaje entre destinario y remitente.
+  - Las modernas `$variables$` seran del destinario tanto para PlaceholderAPI como para las locales.
+  - Las `%variables%` clasicas seran del remitente tanto para PlaceholderAPI como para las locales.
+- No importa las mAyUsCuLaS, siempre se procesaran(A peticion de DracoHero).
 - ChT admite sub {variables}.
 
 
-Variables locales:
+Variables locales: Sin necesidad de PlaceholderAPI...
 - `%ct_expand%` Expande horizontalmente hasta el maximo del ancho del chat(Se puede usar varias veces).
-- `%player_name%` Incluso sin PAPI, se remplazara por el nombre del remitente.
-- `$player_name$` Incluso sin PAPI, se remplazara por el nombre del destinario.
-- `%ct_messages%` Se remplazara por el mensaje ya traducido o por defecto devolvera el mensaje original sin traducir.
+- `%player_name%` Se remplazara por el nombre del remitente.
+- `$player_name$` Se remplazara por el nombre del destinario.
+- `%ct_messages%` Se remplazara normalmente el mensaje original sin traducir.
 - `$ct_messages$` Se remplazara normalmente por el mensaje ya traducido.
 - `%ct_lang_source%` Se remplazara por el idioma del remitente.
 - `$ct_lang_target$` Se remplazara por el idioma del destinario.
 
 Variables externas:
-- Consulta la sección de [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot) para más detalles sobre las variables externas.
-- Basicamente cualquier variable de PAPI esta disponible en formats.messages y formats.toolTips.
+- Consulta la sección de [CoreTranslator](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslator) para más detalles sobre las variables externas.
+- Basicamente cualquier variable de PlaceholderAPI esta disponible en los formatos de mensajes y toolTips.
+
+---
 
 ## Ejemplos de uso:
 ### Sin chat, ideal para lobbys de login ;D
@@ -73,7 +80,7 @@ formats:
     - '%cot_translate; es; $ct_lang_target$; &6[Traducir]%'
     - ''
     toolTips:
-    - '&f[&6%ct_lang_source% &f-> &6$ct_lang_target$&f] &a$ct_messages$'
+    - '&f[&6%ct_lang_source% &f-> &6$ct_lang_target$&f] &a%ct_messages%'
     sounds:
     - ENTITY_EXPERIENCE_ORB_PICKUP
     - ORB_PICKUP
@@ -83,18 +90,20 @@ show-native-chat:
   clear-recipients: false
 ```
 
-### Soporte parcial para DiscordSRV.
+### Personalizacion al maximo con JSON!!
 
 ```yaml
 formats:
-  # El formato que quieras
-
-show-native-chat:
-  cancel-event: false
-  clear-recipients: true
+  to:
+    messages:
+    - '{"text": "", "extra": [{"text": "&a%player_name%", "hoverEvent": {"action": "SHOW_TEXT", "value": "&f[&6%ct_lang_source% &f-> &6$ct_lang_target$&f]"}}, {"text": " &f> "}, {"text": "%ct_messages%", "hoverEvent": {"action": "SHOW_TEXT", "value": "&a%ct_messages%"}}]}'
+    toolTips: []
+    sounds:
+    - ENTITY_EXPERIENCE_ORB_PICKUP
+    - ORB_PICKUP
 ```
 
-### Chat condicionado(Avanzado)
+### Chat condicionado con ConditionalEvents(Avanzado)
 Para este ejemplo en concreto, se necesita unas cuantas dependencias:
 - ConditionalEvents
 - ChatTranslator
@@ -142,19 +151,21 @@ Para usar esta configuracion tal cual, debe de tener previamente 3 grupos en Luc
       - 'console_message: %cot_broadcast; [["{from_name}", "from_owner", "{from_messages}", "from_owner", null, false, "{from_lang}", "{from_lang}", true, true], [null, "to_owner", "{from_messages}", "to_owner", null, false, "{from_lang}", null, true, true], [null, "to_console_owner", "{from_messages}", "to_console_owner", null, false, "{from_lang}", null, true, true]]%'
 ```
 
-La sintaxis se explica en la seccion dedicada para [CoT](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslatorcot)
+La sintaxis se explica en la seccion dedicada para [CoreTranslator](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslator)
 
-## CoreTranslator(CoT)
-Es una expansion para PAPI integrada en ChatTranslator, a continuacion se explicara a detalle como usarlo:
+---
+
+## CoreTranslator
+Es una expansion para PlaceholderAPI integrada en ChatTranslator, a continuacion se explicara a detalle como usarlo:
 
 Tener en cuenta:
-- CoT soporta sub {variables}
-- Todo lo que está {encerrado} son variables externas proporcionadas por CE(capturadas) o PAPI.
+- CoreTranslator soporta sub {variables}
+- Todo lo que está {encerrado} son variables externas proporcionadas por ConditionalEvents(capturadas) o PlaceholderAPI.
 - En placeholders como sendMessage y broadcast, a partir de la segunda sub lista, el nick y lang_target deberian ser nulos, ya que estos seran remplazados por el/cada destinario.
 
 Formato de cada grupo de formato en json:
 
-`['Nick', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, 'Idioma original', 'Idioma destino', Boolean color, Boolean PAPI]`
+`['Nick', 'formato_del_mensaje', 'mensajes', 'tool_tips', 'sonidos', Boolean cancelado, 'Idioma original', 'Idioma destino', Boolean color, Boolean PlaceholderAPI]`
 
 Otro ejemplo:
 
