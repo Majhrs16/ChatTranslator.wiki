@@ -144,11 +144,9 @@ Para usar esta configuracion tal cual, debe de tener previamente 3 grupos en Luc
 
       from_vip:
       - 'cancel_event: true'
-      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", null, false, "{from_lang}", "{from_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", null, false, "{from_lang}", null, true, true], [null, "to_console_vip", "{from_messages}", "to_console_vip", null, false, "{from_lang}", null, true, true]]%'
-
-      from_owner:
-      - 'cancel_event: true'
-      - 'console_message: %cot_broadcast; [["{from_name}", "from_owner", "{from_messages}", "from_owner", null, false, "{from_lang}", "{from_lang}", true, true], [null, "to_owner", "{from_messages}", "to_owner", null, false, "{from_lang}", null, true, true], [null, "to_console_owner", "{from_messages}", "to_console_owner", null, false, "{from_lang}", null, true, true]]%'
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", "{to_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", "{to_lang}", true, true]]%'
+      - 'console_message: %cot_sendMessage; [["{from_name}", "from", "{from_messages}", "from", "from", true, "{from_lang}", "{to_lang}", true, true], [null, "to_vip_console", "{from_messages}", "to_vip_console", "to_vip_console", false, "{from_lang}", "{to_lang}", true, true]]%'
+      - 'console_message: %cot_sendMessageToDiscord; ["{from_name}", "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", "{to_lang}", true, true]%'
 ```
 
 La sintaxis se explica en la seccion dedicada para [CoreTranslator](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslator)
@@ -160,8 +158,9 @@ Es una expansion para PlaceholderAPI integrada en ChatTranslator, a continuacion
 
 Tener en cuenta:
 - CoreTranslator soporta sub {variables}
-- Todo lo que está {encerrado} son variables externas proporcionadas por ConditionalEvents(capturadas) o PlaceholderAPI.
+- Todo lo que está {encerrado} entre llaves son variables externas proporcionadas por ConditionalEvents(capturadas) o PlaceholderAPI.
 - En placeholders como sendMessage y broadcast, a partir de la segunda sub lista, el nick y lang_target deberian ser nulos, ya que estos seran remplazados por el/cada destinario.
+- En placeholders como sendMessage, el nick y target_lang pueden ser nulos para hacer referencia a la consola.
 
 Formato de cada grupo de formato en json:
 
