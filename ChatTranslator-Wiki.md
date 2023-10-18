@@ -130,11 +130,11 @@ Para usar esta configuracion tal cual, debe de tener previamente 3 grupos en Luc
 
       - '%to_name%;getTo().getSenderName()'
       - '%to_lang%;getTo().getLangTarget()'
-    
+
     conditions:
     - "%luckperms_prefix% != user"                            # Evitar controlar al rango default con prefijo user.
+    - "%to_name% == CONSOLE execute to_vip_console"           # Si el destinatario es la consola, cancelar el evento para el remitente y destinario.
     - "%from_isCancelled% == true execute cancel_from_and_to" # Si el remitente está cancelado, cancelar el evento para tambien el destinario.
-    - "%to_name% == CONSOLE execute cancel_from_and_to"       # Si el destinatario es la consola, cancelar el evento para el remitente y destinario.
     - "%luckperms_prefix% == vip execute from_vip"            # Si el rango del remitente es vip, hacer broadcast.
     - "%luckperms_prefix% == owner execute from_owner"        # Si el rango del remitente es owner, hacer broadcast.
 
@@ -144,9 +144,12 @@ Para usar esta configuracion tal cual, debe de tener previamente 3 grupos en Luc
 
       from_vip:
       - 'cancel_event: true'
-      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", "{to_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", "{to_lang}", true, true]]%'
-      - 'console_message: %cot_sendMessage; [["{from_name}", "from", "{from_messages}", "from", "from", true, "{from_lang}", "{to_lang}", true, true], [null, "to_vip_console", "{from_messages}", "to_vip_console", "to_vip_console", false, "{from_lang}", "{to_lang}", true, true]]%'
-      - 'console_message: %cot_sendMessageToDiscord; ["{from_name}", "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", "{to_lang}", true, true]%'
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", "{from_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", "{to_lang}", true, true]]%'
+      - 'console_message: %cot_sendMessageToDiscord; ["{from_name}", "to_discord", "{from_messages}", "to_discord", "to_discord", false, "{from_lang}", "{from_lang}", true, true]%'
+
+      to_vip_console:
+      - 'cancel_event: true'
+      - 'console_message: %cot_sendMessage; [["{from_name}", "from", "{from_messages}", "from", "from", true, "{from_lang}", "{from_lang}", true, true], [null, "to_vip_console", "{from_messages}", "to_vip_console", "to_vip_console", false, "{from_lang}", "{to_lang}", true, true]]%'
 ```
 
 La sintaxis se explica en la seccion dedicada para [CoreTranslator](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslator)
