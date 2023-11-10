@@ -198,7 +198,11 @@ translate permite traducir un mensaje de un idioma de origen a un idioma de dest
 ### Enviar un mensaje a Discord usando DST.
 sendMessage permite enviar un mensaje a Discord(Si no se cancela ninguno antes) en formato JSON.
 
-`%cot_sendMessageToDiscord; [[remitente], [Discord]]%`
+`%cot_sendMessageToDiscord; [[remitente], [destinario]]%`
+
+Cabe mencionar que:
+- El remitente a pesar de no estar cancelado, nunca se enviara. Solo se usara para acceder a sus variables.
+- El destinario seria el mensaje que le llegara a config.discord.channels.chat. Y **NO** A CADA USUARIO.
 
 ### Traducir un texto.
 translate permite traducir un mensaje de un idioma de origen a un idioma de destino.
