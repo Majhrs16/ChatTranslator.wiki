@@ -4,11 +4,11 @@ Los "Grupos de formatos de chats" son increiblemente utiles y flexibles gracias 
 formats:
   NombreDelGrupo:
     messages:
-    - '{"text": "Aqui van los formatos de mensajes JSON que se enviaran"}'
+    - '{"text": "Aqui van los formatos de mensajes JSON que se enviaran", "color": "#00FF00"}'
     - "#00FF00 Aqui van los formatos de mensajes que se enviaran"
 
     toolTips:
-    - "Aqui van los tooltips que se enviaran"
+    - "#00FF7F Aqui van los tooltips que se enviaran"
 
     sounds:
     - "Aqui van los sonidos que se enviaran"; volumen; pitch(frecuencia)
@@ -26,11 +26,11 @@ Este se traducira siempre y cuando sea diferente el idioma entre el remitente y 
 
 ## Variables locales y externas.
 Hay que tener en cuenta unas cosas importantes:
-- Estos 2 tipos de variable se pueden acceder desde tooltips y formato de mensaje entre destinario y remitente.
+- Estos 2 tipos de variable se pueden acceder desde los formatos de mensajes y tooltips entre remitente y destinario.
   - Las modernas `$variables$` seran del destinario tanto para PlaceholderAPI como para las locales.
   - Las `%variables%` clasicas seran del remitente tanto para PlaceholderAPI como para las locales.
 - No importa las mAyUsCuLaS, siempre se procesaran(A peticion de DracoHero).
-- ChT admite sub {variables}.
+- ChT admite %sub {variables}%.
 
 
 Variables locales: Sin necesidad de PlaceholderAPI...
@@ -54,7 +54,7 @@ Variables externas:
 formats:
   from:
     messages:
-    - "%cot_translate; es; %ct_lang_source%; &cNo permitido hablar&f."
+    - "%cot_translate; es; %ct_lang_source%; &cNo esta permitido hablar&f.%"
 ```
 
 ### Chat al estilo clasico!
@@ -130,26 +130,30 @@ Para usar esta configuracion tal cual, debe de tener previamente 3 grupos en Luc
 
       - '%to_name%;getTo().getSenderName()'
       - '%to_lang%;getTo().getLangTarget()'
-
+    
     conditions:
-    - "%luckperms_prefix% != user"                            # Evitar controlar al rango default con prefijo user.
-    - "%to_name% == CONSOLE execute to_vip_console"           # Si el destinatario es la consola, cancelar el evento para el remitente y destinario.
-    - "%from_isCancelled% == true execute cancel_from_and_to" # Si el remitente está cancelado, cancelar el evento para tambien el destinario.
-    - "%luckperms_prefix% == vip execute from_vip"            # Si el rango del remitente es vip, hacer broadcast.
-    - "%luckperms_prefix% == owner execute from_owner"        # Si el rango del remitente es owner, hacer broadcast.
-
+    - "'%luckperms_prefix%' != ''"
+    - "'%luckperms_prefix%' != '&0[&bUser&0] &b'"
+    - '%to_name% == CONSOLE execute to_owner_console'
+    - '%from_isCancelled% == true execute cancel_from_and_to'
+    - "'%luckperms_prefix%' == 'owner' execute from_owner"
+    
     actions:
       cancel_from_and_to:
       - 'cancel_event: true'
-
-      from_vip:
+      
+      from_owner:
       - 'cancel_event: true'
-      - 'console_message: %cot_broadcast; [["{from_name}", "from_vip", "{from_messages}", "from_vip", "from_vip", false, "{from_lang}", "{from_lang}", true, true], [null, "to_vip", "{from_messages}", "to_vip", "to_vip", false, "{from_lang}", "{to_lang}", true, true]]%'
-      - 'console_message: %cot_sendMessageToDiscord; ["{from_name}", "to_discord", "{from_messages}", "to_discord", "to_discord", false, "{from_lang}", "{from_lang}", true, true]%'
+      - 'console_message: %cot_broadcast; [["{from_name}", "from_owner", "{from_messages}", "from_owner", "from_owner", false, "{from_lang}", "{from_lang}", true, true],
+        [null, "to_owner", "{from_messages}", "to_owner", "to_owner", false, "{from_lang}", to_lang}", true, true]]%'
 
-      to_vip_console:
+      - 'console_message: %cot_sendMessageToDiscord; [["{from_name}", "from_discord", "{from_messages}", "from_discord", "from_discord", false, "{from_lang}", "{from_lang}", true, true],
+        ["{from_name}", "to_discord", "{from_messages}", "to_discord", "to_discord", false, "{from_lang}", "{from_lang}", true, true]]%'
+      
+      to_owner_console:
       - 'cancel_event: true'
-      - 'console_message: %cot_sendMessage; [["{from_name}", "from", "{from_messages}", "from", "from", true, "{from_lang}", "{from_lang}", true, true], [null, "to_vip_console", "{from_messages}", "to_vip_console", "to_vip_console", false, "{from_lang}", "{to_lang}", true, true]]%'
+      - 'console_message: %cot_sendMessage; [["{from_name}", "from_owner", "{from_messages}", "from_owner", "from_owner", true, "{from_lang}", "{from_lang}", true, true],
+        [null, "to_owner_console", "{from_messages}", "to_owner_console", "to_owner_console", false, "{from_lang}", "{to_lang}", true, true]]%'
 ```
 
 La sintaxis se explica en la seccion dedicada para [CoreTranslator](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-Wiki#coretranslator)
@@ -160,9 +164,9 @@ La sintaxis se explica en la seccion dedicada para [CoreTranslator](https://gith
 Es una expansion para PlaceholderAPI integrada en ChatTranslator, a continuacion se explicara a detalle como usarlo:
 
 Tener en cuenta:
-- CoreTranslator soporta sub {variables}
+- CoreTranslator soporta %sub {variables}%
 - Todo lo que está {encerrado} entre llaves son variables externas proporcionadas por ConditionalEvents(capturadas) o PlaceholderAPI.
-- En placeholders como sendMessage y broadcast, a partir de la segunda sub lista, el nick y lang_target deberian ser nulos, ya que estos seran remplazados por el/cada destinario.
+- En placeholders como broadcast, en la segunda sub lista, el nick y lang_target deberian ser nulos, ya que estos seran remplazados por el/cada destinario.
 - En placeholders como sendMessage, el nick y target_lang pueden ser nulos para hacer referencia a la consola.
 
 Formato de cada grupo de formato en json:
@@ -184,7 +188,17 @@ Notese que:
 ### Enviar un mensaje al remitente y destinario.
 sendMessage permite enviar un mensaje al remitente y al destinario a la vez(Si no se cancela ninguno antes) en formato JSON.
 
-`%cot_sendMessage; [[remitente], [destinario]]%`
+`%cot_sendMessage; [[remitente], [destinario/consola]]%`
+
+### Traducir un texto.
+translate permite traducir un mensaje de un idioma de origen a un idioma de destino.
+
+`%cot_translate; <sourceLang>; <targetLang>; <mensaje>%`
+
+### Enviar un mensaje a Discord usando DST.
+sendMessage permite enviar un mensaje a Discord(Si no se cancela ninguno antes) en formato JSON.
+
+`%cot_sendMessageToDiscord; [[remitente], [Discord]]%`
 
 ### Traducir un texto.
 translate permite traducir un mensaje de un idioma de origen a un idioma de destino.
@@ -194,12 +208,11 @@ translate permite traducir un mensaje de un idioma de origen a un idioma de dest
 ### Función placeholder para broadcast personalizado
 Esta función permite transmitir mensajes personalizados a múltiples jugadores de una manera configurable. Se define mediante el siguiente placeholder:
 
-`%ct_broadcast; [[from], [to], [term]]%`
-- from: Define el mensaje y sus detalles para el remitente.
-- to: Define el mensaje y sus detalles para los destinatarios.
-- term: Define el mensaje y sus detalles para una entidad específica (por ejemplo, la consola).
-
-Este enfoque brinda una forma flexible de transmitir mensajes con diferentes formatos y destinatarios, mientras aprovecha las capacidades de traducción y personalización proporcionadas por ChT.
+`%ct_broadcast; [[remitente], [modelo para destinarios]]%`
+- remitente: Define el mensaje para el remitente.
+- modelo para destinarios: Define el mensaje modelo para aplicarlo a cada destinatario.
 
 ### Obtener el idioma de un jugador.
 Para obtener el idioma de origen/destino, puedes utilizar: `%cot_getLang_<player_name>%`.
+
+Estos enfoques brindan una forma flexible de transmitir mensajes con diferentes formatos y destinatarios, mientras aprovecha las capacidades de traducción y personalización proporcionadas por ChT.
