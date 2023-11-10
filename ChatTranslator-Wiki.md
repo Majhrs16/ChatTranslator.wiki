@@ -212,7 +212,7 @@ translate permite traducir un mensaje de un idioma de origen a un idioma de dest
 ### Función placeholder para broadcast personalizado
 Esta función permite transmitir mensajes personalizados a múltiples jugadores de una manera configurable. Se define mediante el siguiente placeholder:
 
-`%ct_broadcast; [[remitente], [modelo para destinarios]]%`
+`%cot_broadcast; [[remitente], [modelo para destinarios]]%`
 - remitente: Define el mensaje para el remitente.
 - modelo para destinarios: Define el mensaje modelo para aplicarlo a cada destinatario.
 
