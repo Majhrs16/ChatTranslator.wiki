@@ -32,28 +32,14 @@ Esta función te permite obtener el idioma del jugador(offline u online) o conso
 
 1.0. `sendMessage(new Message(...))`
 
-Esta funcion te permite enviar un mensaje personalizado al remitente y destinario o solamente al remitente(en realidad tu destinario).
+Esta funcion te permite enviar un mensaje personalizado con ciertos valores por defecto al remitente y destinario o solamente al remitente(o mejor dicho, tu destinario).
 
 ```java
-Message from = new Message(); // Crear el mensaje totalmente personalizado // NO RECOMENDABLE, a menos que sepa lo que hace.
-  from.setSender(player_or_console);
-  from.setMessageFormat("%ct_messages%");
-  from.setMessages(mensaje); // Quiero aclarar que cada objeto Message puede traducir y enviar mensajes personalizados independientemente del from y viceversa.
-  from.setLangSource("es"); // Si traducir el mensaje.
-  from.setLangTarget("en"); // Si traducir el mensaje.
-
-API.sendMessage(from);
-```
-
-Tengo que aclarar que este codigo es infuncional debido a que le faltan varios parametros, o sino dara un error.
-
-1.1. `sendMessage(from)`
-
-```java
-Message from = util.getDataConfigDefault(); // Crear el mensaje pre definido y personalizable.
-  from.setSender(player_or_console);
-  from.setMessages(mensaje); // Quiero aclarar que cada objeto Message puede traducir y enviar mensajes personalizados independientemente del from y viceversa.
-  from.setLangTarget("es"); // NO traducir el mensaje.
+Message from = new Message() // Crear un mensaje personalizado.
+  .setSender(player_or_console);
+  .setMessages(mensaje); // Quiero aclarar que cada objeto Message puede traducir y enviar mensajes personalizados independientemente de si este tiene o no otro Message como destinario.
+  .setLangSource("es"); // Traducir el mensaje,
+  .setLangTarget("en"); // Del español al ingles.
 
 API.sendMessage(from);
 ```
@@ -62,28 +48,31 @@ API.sendMessage(from);
 
 Esta función te permite enviar un mensaje personalizado al remitente y a los destinarios al mismo tiempo. Existen dos variantes del método `broadcast` con diferentes usos:
 
-1.0. `broadcast(List<Message> messages)`
+1.0. `Broadcast de bajo nivel.`
 
-   Esta variante permite enviar un broadcast a todos los remitentes/destinarios dentro del parametro messages. Este ultimo es una lista de remitentes(Pueden ser todos iguales), cada uno con su propio destinario. Ejemplo de uso:
+   Esta variante permite enviar un broadcast manualmente a todos los remitentes y/o destinarios dentro del parametro messages. Este ultimo es una lista de remitentes(Pueden ser todos iguales), cada uno con su propio destinario. Ejemplo de uso:
 
 ```java
 List<Message> froms = new ArrayList<>();
+String mensaje      = "Hola";
 
-String mensaje = "Hola";
-
-Message remitente1 = util.getDataConfigDefault(); // Crear el mensaje original
+Message remitente1 = new Message(); // Crear el mensaje original
+  remitente1.setSender(from_player);
   remitente1.setMessages(mensaje);
+  remitente1.setLangSource("es"); // NO traducir el mensaje para el remitente.
   remitente1.setLangTarget("es"); // NO traducir el mensaje para el remitente.
 
-Message destinario1 = util.getDataConfigDefault(); // Crear el mensaje personalizado para el destinario 1
+Message destinario1 = new Message(); // Crear el mensaje personalizado para el destinario 1
+  destinario1.setSender(to_player);
   destinario1.setMessageFormat("$ct_messages$");
   destinario1.setMessages(mensaje);
+  destinario1.setLangSource("es"); // Si traducir el mensaje para el destinario 1.
   destinario1.setLangTarget("en"); // Si traducir el mensaje para el destinario 1.
 
   remitente1.setTo(destinario1);
 froms.add(remitente1.clone());
 
-remitente1.setCancelledThis(true); // Esto es vital para evitar multiplicar el mensaje por cada destinario.
+remitente1.setCancelledThis(true); // Es importante cancelar el from una vez usado para evitar duplicar el mensaje por cada destinario.
 
 Message destinario2 = util.getDataConfigDefault(); // Crear el mensaje personalizado para el destinario 2
   ...
@@ -91,60 +80,61 @@ Message destinario2 = util.getDataConfigDefault(); // Crear el mensaje personali
   remitente1.setTo(destinario2);
 froms.add(remitente1.clone());
 
-API.broadcast(froms); // Enviar los mensajes personalizados a los remitentes y destinatarios.
+API.broadcast(froms, ChatLimiter::add); // Enviar los mensajes personalizados a los remitentes y destinatarios usando por defecto ChatLimiter. Si se especifica un Consumer<Message> se puede controlar cada remitente(y por ende cada destinario) manualmente.
 ```
 
-1.1. `broadcast(List<Message> messages, Consumer<Message> preBroadcastAction)`
+1.1. `Broadcast de medio nivel.`
 
-   Esta variante de la anterior, permite controlar a donde se enviara cada message from usando un lambda. Ejemplo:
+   Esta variante de la anterior, es la simplificacion del segundo parametro, por defecto se usara ChatLimiter. Ejemplo:
 
 ```java
-API.broadcast(froms, from -> {
-    API.sendMessage(from); // No tendra ningun control de spam...
-});
+API.broadcast(froms);
 ```
 
-2.0. `broadcast(Message to_model)`
+2.0. `Broadcast de alto nivel.`
 
-   Esta variante es similar a la primera. Te permite enviar un mensaje a todos los jugadores mas facilmente. El parámetro `to_model` es un modelo de mensaje que se enviará a todos los jugadores online. La función se encargará de clonar inicialmente el mensaje modelo y luego modificarlo en función de cada jugador antes de enviarlo, ademas de cancelar cada from tras su primer uso para evitar multiplicaciones inesperadas.
+   Esta variante es similar a la primera. Te permite enviar un mensaje a todos los jugadores mas facilmente. El parámetro `model` es un modelo de mensaje que se enviará a todos los jugadores online. La función se encargará de clonar inicialmente el mensaje modelo y luego modificarlo en función de cada jugador antes de enviarlo, ademas de cancelar cada remitente tras su primer uso para evitar duplicaciones inesperadas del mensaje por cada destinario.
 
 ```java
-Message to_model = util.getDataConfigDefault(); // Crear el mensaje modelo para los destinarios.
+Message to_model = new Message(); // Crear el mensaje modelo para los destinarios.
+  ...
   to_model.setMessagesFormats("$ct_messages$");
-  ...
 
-Message from = util.getDataConfigDefault(); // Crear el mensaje para el remitente.
+Message from_model = util.getDataConfigDefault(); // Crear el mensaje para el remitente.
   ...
-  from.setTo(to_model);
+from_model.setTo(to_model);
 
-API.broadcast(from); // Enviar el mensaje de cada objeto Message a todos los jugadores en línea(Incluyendo from) usando el mensaje modelo.
+API.broadcast(from_model, util.getOnlinePlayers(), API::broadcast); // Enviar el mensaje de cada objeto Message a todos los jugadores en línea(Incluyendo from) usando el mensaje modelo atravez del ChatLimiter.
 ```
 
-2.0.1. `broadcast(Message to_model)` + `util.createChat(...)`
+2.0.1. `Broadcast junto con util.createChat.`
 
 ```java
-Message from = createChat(sender, messages, langSource, langTarget, null); // null hace referencia al chat nativo normal.
+Message model = util.createChat(sender, messages, langSource, langTarget, null); // null hace referencia al chat normal.
 
-API.broadcast(from);
+API.broadcast(model);
 ```
 
-2.1. `broadcast(Message from, Consumer<List<Message>> preBroadcastAction)`
+2.1. `Broadcast para tambien la consola!`
 
-   Esta variante de la anterior, permite ejecutar acciones antes de llamar al broadcast base, permitiendo la oportunidad de agregar por ejemplo el message de la consola u otras acciones. Ejemplo:
+   Esta variante de la anterior, permite ejecutar demas acciones, permitiendo la oportunidad de agregar por ejemplo el message de la consola u otras acciones. Ejemplo:
 
 ```java
-Message from_console = to_model.clone();
-  Message console = util.createChat(Bukkit.getConsoleSender(), mensaje, from_lang, API.getLang(Bukkit.getConsoleSender()), "console"); // Mas adelante explicare como usar util.createChat...
+Message model = util.createChat(player, mensajes, from_lang, from_lang, null);
 
-  from_console.setTo(console.getTo()); // Une el from del to_model con el to del from_console.
-  from_console.setCancelledThis(true); // Evitar duplicacion para el remitente de la consola(Osea la misma consola).
+Message console = util.createChat(Bukkit.getConsoleSender(), mensajes, from_lang, API.getLang(Bukkit.getConsoleSender()), "console")
+    .setSender(event.getPlayer());
+    .setCancelledThis(true); // Evitar duplicacion para el remitente.
 
-API.broadcast(to_model, froms -> froms.add(from_console)); // Tener en cuenta que deberia de preconfigurarse el from_console fuera del lambda para evitar bugs.
+API.broadcast(model, util.getOnlinePlayers(), froms -> {
+    froms.add(console);
+    API.broadcast(froms);
+});
 ```
 
 En todos los casos, los mensajes se enviarán a los remitentes y destinatarios especificados con sus respectivas traducciones y personalizaciones.
 
-3.0. `Bukkit.getPluginManager().callEvent(event);`
+3.0. `Lanzar el evento Message`
 
    Finalmente, si desea enviar al sendMessage y al mismo tiempo notificar a todos sobre este mensaje, puede hacerlo de la siguiente forma:
 ```java
@@ -322,9 +312,9 @@ double util.getMinecraftVersion();
 ```
 
 Este devolvera la version como un double pero sin el primer `1.`, por ejemplo 16.5, 8.8, 20.1, etc. TENER CUIDADO CON LA 1."7.10", pues la unica forma de comprobarlo es `if (value > 7.9) {...}`
-  Sorry, pequenia limitacion por ahora...
+  Sorry, pequeña limitacion por ahora...
 
-### Comprobar si existe y si es true una config booleana.
+### Comprobar si existe y si es true una config booleana(Hoy dia en desuso).
 
 ```java
 boolean util.IF(FileConfiguration cfg, String path);
@@ -342,35 +332,12 @@ O tambien se puede llamar sin el text pero este sera: `"El lenguaje '" + lang + 
 void assertLang(String lang);
 ```
 
-### Obtener un Message por defecto para el idioma nativo(Por defecto `es`) e ideal para consola.
+### Obtener un Message por defecto ideal para la consola.
 
 ```java
-  public static Message _getDataConfigDefault() {
-    Message from = new Message();
-      from.setTo(null); // Necesario para evitar crashes.
-      from.setSender(Bukkit.getConsoleSender());
-      from.setMessagesFormats("%ct_messages%");
-      from.setLangSource(plugin.messages.get().getString("native-lang"));
-      from.setLangTarget(plugin.storage.getDefaultLang());
-      from.setColor(true);
-      from.setFormatPAPI(false);
-
-    return from;
-  }
-
-  public static Message getDataConfigDefault() {
-    Message from = _getDataConfigDefault();
-      from.setLangTarget(API.getLang(Bukkit.getConsoleSender()));
-
-    return from;
-  }
-```
-
-Uso para otro sender, por ejemplo:
-```java
-Message from = util.getDataConfigDefault();
-  from.setSender(Player);
-  from.setLangTarget(API.getLang(Player));
+public static Message getDataConfigDefault() {
+    return new Message().setLangTarget(API.getLang(Bukkit.getConsoleSender()));
+}
 ```
 
 ### Crear chat pre definido en config.yml.
