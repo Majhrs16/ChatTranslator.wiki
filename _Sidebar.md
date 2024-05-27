@@ -1,8 +1,7 @@
 # [[Preguntas frecuentes|Home]]
 
-### Grupos de formatos de chats
-  - Variables locales y externas
-  - ToolTips
+### [[Grupos de formatos de chats|chat-format-group]]
+  - [[Variables locales y externas|chat-format-group#local-and-external-variables]]
 
 ### Ejemplos de uso para formatos
   - Soporte parcial para Chatty, ChatManger, DiscordSRV u otros
