@@ -1,7 +1,7 @@
 # [[Preguntas frecuentes|Home]]
 
-### [[Grupos de formatos de chats|Grupos-de-formatos-de-chats]]
-  - [[Variables locales y externas|chat format group#Variables locales y externas]]
+### [[Grupos de formatos de chats]]
+  - [[Variables locales y externas|Grupos de formatos de chats#Variables locales y externas]]
 
 ### [[Ejemplos de uso para formatos|Ejemplos-de-uso]]
   - [[Soporte parcial para Chatty, ChatManger, DiscordSRV u otros|Ejemplos-de-uso#Soporte parcial para otros plugins de chat]]
