@@ -1,3 +1,5 @@
+# [[Preguntas frecuentes]]
+
 ### Grupos de formatos de chats
   - Variables locales y externas
   - ToolTips
