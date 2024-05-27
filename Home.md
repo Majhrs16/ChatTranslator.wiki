@@ -1,4 +1,4 @@
-[English](https://translate.google.com/translate?sl=es&tl=en&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp) | [Español](https://github.com/Majhrs16/ChatTranslator/wiki)
+[English](https://translate.google.com/translate?sl=es&tl=en&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp) | [Español](https://translate.google.com/translate?sl=es&tl=es&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp)
 
 # Preguntas frecuentes:
 
