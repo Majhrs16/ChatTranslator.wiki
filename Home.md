@@ -1,4 +1,4 @@
-[English](https://translate.google.com/translate?sl=es&tl=en&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp) | [Español](https://translate.google.com/translate?sl=es&tl=es&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp)
+[English](https://translate.google.com/translate?sl=es&tl=en&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp)
 
 # Preguntas frecuentes:
 
@@ -12,7 +12,7 @@
 
    ¿Qué es el `index`? Es el número (contando desde 0) del texto.
 
-## ¿Por qué ya no hay soporte de actualización del antiguo archivo `messages.yml`?**
+## ¿Por qué ya no hay soporte de actualización del antiguo archivo `messages.yml`?
    Debido a tantos cambios en ese archivo, actualizarlo se ha vuelto complicado. Sin embargo, intentaré mantenerlo actualizado a partir de ahora.
 
 ## ¿Qué compone un chat?
