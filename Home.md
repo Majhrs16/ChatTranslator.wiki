@@ -1,3 +1,5 @@
+[English](https://translate.google.com/translate?sl=es&tl=en&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp) | [Español](https://github.com/Majhrs16/ChatTranslator/wiki)
+
 # Preguntas frecuentes:
 
 ## ¿Qué son y cómo uso los textos?
