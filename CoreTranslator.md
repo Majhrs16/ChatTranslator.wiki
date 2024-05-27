@@ -1,4 +1,4 @@
-# CoreTranslator
+# CoreTranslator (CoT)
 This is an expansion for PlaceholderAPI integrated into ChatTranslator, explained in detail below how to use it:
 
 Keep in mind:
