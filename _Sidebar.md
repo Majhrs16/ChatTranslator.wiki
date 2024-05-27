@@ -12,9 +12,9 @@
   - ¡Chat al estilo clasico!
 
 ### [[CoreTranslator]]
-  - Enviar mensajes al remitente y destinario
-  - Obtener el idioma de un jugador
-  - ¡Modificar mensajes al vuelo!
-  - Enviar un mensaje a Discord
-  - Enviar un mensaje a todos
-  - Traducir un texto
+  - [[Enviar mensajes al remitente y destinario|CoreTranslator#send-a-message-to-the-sender-and-recipient]]
+  - [[Obtener el idioma de un jugador|CoreTranslator#get-a-players-language]]
+  - [[¡Modificar mensajes al vuelo!|CoreTranslator#modify-a-message-on-the-fly]]
+  - [[Enviar un mensaje a Discord|CoreTranslator#send-a-message-to-discord-using-dst]]
+  - [[Enviar un mensaje a todos|CoreTranslator#placeholder-function-for-custom-broadcast]]
+  - [[Traducir un texto|CoreTranslator#translate-a-text]]
