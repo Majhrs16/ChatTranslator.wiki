@@ -10,7 +10,7 @@
   - Chat condicional (Avanzado)
   - ¡Chat al estilo clasico!
 
-### [[CoreTranslator]]
+### [[CoreTranslator|CoreTranslator-(cot)]]
   - [[Enviar mensajes al remitente y destinario|CoreTranslator-(cot)#send-a-message-to-the-sender-and-recipient]]
   - [[Obtener el idioma de un jugador|CoreTranslator-(cot)#get-a-players-language]]
   - [[¡Modificar mensajes al vuelo!|CoreTranslator-(cot)#modify-a-message-on-the-fly]]
