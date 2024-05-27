@@ -9,7 +9,7 @@
   - Chat condicional (Avanzado)
   - ¡Chat al estilo clasico!
 
-### CoreTranslator
+### [CoreTranslator](#coretranslator)
   - Enviar mensajes al remitente y destinario
   - Obtener el idioma de un jugador
   - ¡Modificar mensajes al vuelo!
