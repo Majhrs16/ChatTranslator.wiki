@@ -1,4 +1,4 @@
-# [View in english](https://translate.google.com/translate?sl=es&tl=en&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp)
+## [View in english](https://translate.google.com/translate?sl=es&tl=en&u=https://github.com/Majhrs16/ChatTranslator/wiki&client=webapp)
 
 # Preguntas frecuentes:
 
