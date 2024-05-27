@@ -1,53 +1,52 @@
-This is an expansion for PlaceholderAPI integrated into ChatTranslator, explained in detail below how to use it:
+Esta es una expansión para PlaceholderAPI integrada en ChatTranslator, explicada en detalle a continuación sobre cómo usarla:
 
-Keep in mind:
-- CoreTranslator supports %sub {variables}%
-- Everything {enclosed} in braces are external variables provided by ConditionalEvents (captured) or PlaceholderAPI.
+Ten en cuenta:
+- CoreTranslator admite %sub {variables}%
+- Todo lo que está {encerrado} entre llaves son variables externas proporcionadas por ConditionalEvents (capturadas) o PlaceholderAPI.
 
-## Modify a message on the fly.
-`cot_var` allows not only reformatting a message on the fly, but also accessing **every function** of the event. This means there is now free rein for your imagination.
+## Modificar un mensaje sobre la marcha.
+`cot_var` no solo permite reformatear un mensaje sobre la marcha, sino también acceder a **cada función** del evento. Esto significa que ahora tienes total libertad para usar tu imaginación.
 
-Syntax:
-`%cot_var; <uuid>; <method>%`
+Sintaxis:
+`%cot_var; <uuid>; <método>%`
 
-Examples:
-`%cot_var; <uuid>; #from.format("from_My_group_format")%`
-`%cot_var; <uuid>; #to.format("to_My_group_format")%`
-`%cot_var; <uuid>; #to.getMessages().getText(0)%`
-`%cot_var; <uuid>; #to.getSenderName()%`
+Ejemplos:
+- `%cot_var; <uuid>; #from.format("from_My_group_format")%`
+- `%cot_var; <uuid>; #to.format("to_My_group_format")%`
+- `%cot_var; <uuid>; #to.getMessages().getText(0)%`
+- `%cot_var; <uuid>; #to.getSenderName()%`
 
-## Send a message to Discord using DST.
-sendMessage allows sending a message to Discord (if none are canceled before) in JSON format.
+## Enviar un mensaje a Discord.
+sendMessage permite enviar un mensaje a Discord (si no se cancela antes) en formato JSON.
 
 `%cot_sendDiscord; <uuid>%`
 
-It should be mentioned that:
-- The sender, despite not being canceled, will never be sent. It will only be used to access its variables.
-- The recipient would be the message that reaches config.discord.channels.chat. And **NOT** TO EACH USER.
+Cabe mencionar que:
+- El remitente, a pesar de no ser cancelado, nunca se enviará. Solo se usará para acceder a sus variables.
+- El destinatario sería el mensaje que llega a config.discord.channels.chat. Y **NO** A CADA USUARIO.
 
-## Send a message to the sender and recipient.
-sendMessage allows sending a new message to both the sender and the recipient at the same time (if none are canceled before).
+## Enviar un mensaje al remitente y al destinatario.
+sendMessage permite enviar un nuevo mensaje tanto al remitente como al destinatario al mismo tiempo (si no se cancela antes).
 
 `%cot_send; <uuid>%`
 
-## Placeholder function for custom broadcast
-This function allows broadcasting a custom model to multiple players in a very configurable way.
+## Enviar un mensaje a todos.
+Esta función permite transmitir un modelo personalizado a varios jugadores de una manera muy configurable.
 
 `%cot_broadcast; <uuid>%`
 
-Remember that the model must be built like this:
-- from: A normal format.
-- to: The sender and targetLang should be `null`, as they will be replaced by each recipient's.
+Recuerda que el modelo debe construirse de esta manera:
+- from: Un formato normal.
+- to: El remitente y targetLang deben ser `null`, ya que se reemplazarán por los de cada destinatario.
 
-## Translate a text.
-Translate allows only translating a message from one language to another.
+## Traducir un texto.
+Translate permite traducir solo un mensaje de un idioma a otro.
 
 `%cot_translate; <sourceLang>; <targetLang>; <mensaje>%`
 
-## Get a player's language.
-To get a player's language, you can use: `%cot_lang; <player_name>%`.
+## Obtener el idioma de un jugador.
+Para obtener el idioma de un jugador, puedes usar: `%cot_lang; <nombre_del_jugador>%`.
 
 ---
 
-These approaches provide a flexible way to convey messages with different formats and recipients while leveraging the translation and customization capabilities provided by ChT. For more details on the available methods, you can consult the [Wiki API](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-API#clase-message) section `Message Class`.
-```
+Estos enfoques proporcionan una forma flexible de transmitir mensajes con diferentes formatos y destinatarios, aprovechando las capacidades de traducción y personalización proporcionadas por ChT. Para obtener más detalles sobre los métodos disponibles, puedes consultar la sección [API del Wiki](https://github.com/Majhrs16/ChatTranslator/wiki/ChatTranslator-API#clase-message) "Clase Message".
