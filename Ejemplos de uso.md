@@ -1,16 +1,16 @@
-## No chat, ideal for login lobbies ;D
+## No chat, ideal para vestíbulos de inicio de sesión ;D
 ```yaml
 from:
   sourceLang: es
   messages:
     texts:
-      - "No esta permitido hablar"
+      - "No está permitido hablar"
 
     formats:
       - "&c{0}&f."
 ```
 
-## Classic style chat!
+## Chat clásico
 
 ```yaml
 from:
@@ -28,15 +28,15 @@ to:
       - "&f[&6%ct_lang_source%&f] &a%ct_messages%"
 ```
 
-## Partial support for other chat plugins.
-PlaceholderAPI is required for this example.
+## Soporte parcial para otros plugins de chat.
+Se requiere PlaceholderAPI para este ejemplo.
 
 ```yaml
 # FORMATS.yml
 to:
   messages:
     formats:
-    - '&e[&6%cot_translate; en; %ct_lang_target%; Translated%&e]'
+    - '&e[&6%cot_translate; es; %ct_lang_target%; Traducción%&e]'
     - ''
 
   toolTips:
@@ -58,7 +58,7 @@ show-native-chat:
   clear-recipients: false
 ```
 
-## Maximum customization with JSON!!
+## Máxima personalización con JSON
 
 ```yaml
 to:
@@ -80,19 +80,19 @@ to:
       pitch: 1
 ```
 
-## Conditional chat with ConditionalEvents (Advanced)
-For this particular example, a few dependencies are needed:
+## Chat condicional con ConditionalEvents (Avanzado)
+Para los siguientes 2 ejemplos, se necesitan algunas dependencias:
 - ConditionalEvents
 - ChatTranslator
 - PlaceholderAPI
-	- Luckperms
+  - Luckperms
 - Luckperms
 
-To use this configuration as is, you must have 2 groups in Luckperms beforehand:
+Para usar esta configuración tal como está, debes tener 2 grupos en Luckperms de antemano:
 - default
 - owner
 
-And two group formats in `formats.yml` of ChatTranslator, named: `from_owner` and `to_owner`.
+Y dos formatos de grupo en `formats.yml` de ChatTranslator, llamados: `from_owner` y `to_owner`.
 
 ```yaml
   ChT_Enhancer:
@@ -108,9 +108,36 @@ And two group formats in `formats.yml` of ChatTranslator, named: `from_owner` an
       - "%last_path% !contains mention"
       - "%luckperms_in_group_default% equals no"
       - "%luckperms_in_group_owner% equals yes execute owner"
-    
+    # ...
+
     actions:
       owner:
         - 'console_message: %cot_var; {uuid}; #from.format("from_owner")%'
         - 'console_message: %cot_var; {uuid}; #to.format("to_owner")%'
+      # ...
+```
+
+Otro ejemplo. Esta vez, se está re-coloreando el texto de los jugadores que tengan un permiso de Discord.
+
+```yaml
+  ChT_Colors:
+    type: custom
+    custom_event_data:
+      event: me.majhrs16.cht.events.custom.Message
+      player_variable: getSender()
+      variables_to_capture:
+      - '%uuid%;getUUID()'
+      - '%last_path%;getLastFormatPath()'
+
+    conditions:
+    - "%last_path% !contains mention"
+    - "%luckperms_in_group_default% equals no"
+    - "%player_has_permission_DiscordTranslator.sync.red% == yes execute red"
+    # ...
+
+    actions:
+      red:
+      - 'console_message: CoT: %cot_var; {uuid}; #from.getMessages().setText(0, "&4" + #from.getMessages().getText(0))% re colored!'
+      - 'console_message: CoT: %cot_var; {uuid}; #to.getMessages().setText(0, "&4" + #to.getMessages().getText(0))% re colored!'
+      # ...
 ```
