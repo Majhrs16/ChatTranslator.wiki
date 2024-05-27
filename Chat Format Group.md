@@ -49,5 +49,5 @@ Local variables: Without the need for PlaceholderAPI...
 - `$ct_lang_target$` Will be replaced by the recipient's target language.
 
 External variables:
-- Consult the [[CoreTranslator]] section for more details on external variables.
+- Consult the [[CoreTranslator|CoreTranslator-(cot)]] section for more details on external variables.
 - Basically any PlaceholderAPI variable is available in message formats and tooltips.
