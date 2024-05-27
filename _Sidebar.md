@@ -3,7 +3,7 @@
 ### [[Grupos de formatos de chats|chat-format-group]]
   - [[Variables locales y externas|chat-format-group#local-and-external-variables]]
 
-### Ejemplos de uso para formatos
+### [[Ejemplos de uso para formatos|usage-examples]]
   - Soporte parcial para Chatty, ChatManger, DiscordSRV u otros
   - ¡Personalizacion al máximo con JSON!!
   - Sin chat, ideal para lobbys de login ;D
