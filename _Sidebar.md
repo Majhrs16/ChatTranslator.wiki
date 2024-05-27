@@ -1,14 +1,14 @@
 # [[Preguntas frecuentes|Home]]
 
-### [[Grupos de formatos de chats]]
+### [[Grupos de formatos de chats|Grupos-de-formatos-de-chats]]
   - [[Variables locales y externas|chat format group#Variables locales y externas]]
 
-### [[Ejemplos de uso para formatos|usage examples]]
-  - [[Soporte parcial para Chatty, ChatManger, DiscordSRV u otros|Ejemplos de uso#Soporte parcial para otros plugins de chat]]
-  - [[¡Personalizacion al máximo con JSON!!|Ejemplos de uso#Máxima personalización con JSON]]
-  - [[Sin chat, ideal para lobbys de login ;D|Ejemplos de uso#No chat, ideal for login lobbies ;D]]
-  - [[Chat condicional (Avanzado)|Ejemplos de uso#Chat condicional con ConditionalEvents Avanzado]]
-  - [[¡Chat al estilo clasico!|Ejemplos de uso#Chat clásico]]
+### [[Ejemplos de uso para formatos|Ejemplos-de-uso]]
+  - [[Soporte parcial para Chatty, ChatManger, DiscordSRV u otros|Ejemplos-de-uso#Soporte parcial para otros plugins de chat]]
+  - [[¡Personalizacion al máximo con JSON!!|Ejemplos-de-uso#Máxima personalización con JSON]]
+  - [[Sin chat, ideal para lobbys de login ;D|Ejemplos-de-uso#No chat, ideal for login lobbies ;D]]
+  - [[Chat condicional (Avanzado)|Ejemplos-de-uso#Chat condicional con ConditionalEvents Avanzado]]
+  - [[¡Chat al estilo clasico!|Ejemplos-de-uso#Chat clásico]]
 
 ### [[CoreTranslator|CoreTranslator (cot)]]
   - [[Enviar mensajes al remitente y destinatario|CoreTranslator (cot)#Enviar un mensaje al remitente y al destinatario]]
