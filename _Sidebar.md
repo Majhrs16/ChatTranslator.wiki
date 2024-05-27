@@ -1,4 +1,4 @@
-# [[Preguntas frecuentes]]
+# [[Preguntas frecuentes|Home]]
 
 ### Grupos de formatos de chats
   - Variables locales y externas
