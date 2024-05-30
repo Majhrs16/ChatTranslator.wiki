@@ -20,3 +20,6 @@
 
 ### [[ChatTranslator API]]
   - [[Determinar idioma]]
+  - [[Enviar mensaje]]
+  - [[Clase Message]]
+  - [[Utilidades]]
