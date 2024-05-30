@@ -25,3 +25,38 @@
    Recomiendo encarecidamente respaldar tus configuraciones y hacer la actualización manualmente. El plugin debería ser capaz de actualizarse automáticamente, pero si notas errores en comparación con antes, es recomendable hacerlo manualmente.
 
    En cualquier caso, hasta el 1 de enero de 2025, proporcionaré soporte manual para actualizaciones de los **formatos**, no del archivo `messages.yml`. Si necesitas más información, no dudes en contactarme a través de Discord.
+
+---
+
+## ¿Por qué los demás no pueden leer ni escribir en el chat?
+   Probablemente le falte configurar los siguientes permisos:
+   - ! `ChatTranslator.admin`: Otorga permisos de administración del plugin.
+   - ! `ChatTranslator.chat.%.messages`: Mensajes para el que tenga el permiso.
+   - ! `ChatTranslator.chat.%.toolTips`: ToolTips para el que tenga el permiso.
+   - ! `ChatTranslator.chat.%.sounds`: Sonidos para el que tenga el permiso.
+   - ! `ChatTranslator.chat.%.color`: Color para el que tenga el permiso.
+
+   `!` = Por defecto: OP.
+
+   `%` = Nombre del grupo de formato, o puede ser `*` para usar todos los grupos de formato.
+
+## ¿Qué hago si hay un conflicto con otro plugin?
+   Si hay un conflicto con otro plugin, intente (des) activando:
+   - `config.show-native-chat.cancel-event` **Cancela** el evento original de chat, evitando que se muestre, pero puede causar incompatibilidades. 
+   - `config.show-native-chat.clear-recipients` Similar al anterior, pero en vez de **cancelar** el evento original, solo evita que se muestre en el cliente de Minecraft.
+
+   No es necesario, pero si definitivamente hay un conflicto con otro plugin, no dude en contactarme a través de Discord.
+
+## ¿Puedo excluir ciertos mensajes de la traducción?
+   Simplemente, encierre el texto que quiera evitar traducir o formatear entre "`" (sin comillas).
+
+   Esto se le llama *escapar un texto*.
+
+## ¿Qué debo hacer si el plugin causa retraso en el servidor?
+   Tenga en cuenta que, ChatTranslator depende de los siguientes servicios en línea:
+   - Discord (No activado por defecto),
+   - Traductor de Google.
+
+   Por tanto, si el servidor tiene un ping muy alto a internet(más de 150 ms), podría experimentar retrasos notables en el chat.
+
+## ¡Gracias por leerme!
