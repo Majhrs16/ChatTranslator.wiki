@@ -18,6 +18,5 @@
   - [[Enviar un mensaje a todos|CoreTranslator (cot)#Enviar un mensaje a todos]]
   - [[Traducir un texto|CoreTranslator (cot)#Traducir un texto]]
 
-### ChatTranslator API
-  - [[Establecer idioma]]
-  - [[Obtener idioma]]
+### [[ChatTranslator API]]
+  - [[Determinar idioma]]
