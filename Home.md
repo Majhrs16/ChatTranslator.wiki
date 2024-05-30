@@ -28,6 +28,14 @@
 
 ---
 
+## ¿Como configurar el DiscordTranslator?
+   - Crea una aplicacion en [Discord developer portal](https://discord.com/developers/applications).
+   - Ve a la seccion `Bots`.
+   - Habilitas todos los `Privileged Gateway Intents`.
+   - Copia y pega él `Bot Token` en `config.discord.bot-token`.
+   - Ve a la seccion `OAuth2`, en `OAuth2 URL Generator` activas la casilla `bot`, en `BOT PERMISSIONS` activas el permiso `Administrator`, e invitas tu bot a tu servidor de Discord con el link generado.
+   - Y por último, configuras los canales que deseas que se redireccionen y/o traduzcan.
+
 ## ¿Por qué los demás no pueden leer ni escribir en el chat?
    Probablemente le falte configurar los siguientes permisos:
    - ! `ChatTranslator.admin`: Otorga permisos de administración del plugin.
