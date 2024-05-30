@@ -8,7 +8,7 @@
      - Obtener los mensajes del remitente: `%ct_messages%`
      - Obtener los mensajes del destinatario: `$ct_messages$`
    - **Por separado (recomendable):**
-     - Obtener los mensajes del grupo de formato actual: `{index}`
+     - Obtener un mensaje del grupo de formato actual: `{index}`
 
    ¿Qué es el `index`? Es el número (contando desde 0) del texto.
 
