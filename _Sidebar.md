@@ -13,7 +13,7 @@
 
 - ### ChatTranslator API
   - [[Determinar idioma]]
-  - [[Enviar mensaje]]
+  - [[Enviar mensajes]]
   - [[Clase Message]]
   - [[Utilidades]]
 
@@ -23,5 +23,5 @@
 - [[Obtener idioma del jugador]]
 - [[Enviar mensaje a Discord]]
 - [[Traducir un texto]]
+- [[Enviar un mensaje]]
 - [[Enviar broadcast]]
-- [[Enviar mensaje]]

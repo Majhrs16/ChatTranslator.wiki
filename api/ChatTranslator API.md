@@ -3,6 +3,6 @@ Con esta API, podrás traducir mensajes de chat en tiempo real y/o personalizar 
 
 Lease:
 - [[Determinar idioma]]
-- [[Enviar mensaje]]
+- [[Enviar mensajes]]
 - [[Clase Message]]
 - [[Utilidades]]

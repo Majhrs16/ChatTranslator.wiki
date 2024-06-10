@@ -27,7 +27,7 @@ class Example {
 //		Quiero aclarar que cada objeto Message puede traducir y enviar mensajes personalizados independientemente de si este tiene o no otro objeto Message como destinario.
 		from.getMessages().setTexts("mensaje");
 
-//		Traducir el mensaje del español al ingles.
+//		Traducir el mensaje del español al inglés.
 		from.setLangSource("es");
 		from.setLangTarget("en");
 

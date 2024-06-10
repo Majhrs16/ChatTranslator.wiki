@@ -7,7 +7,7 @@ Ten en cuenta:
 - Todo lo que está {encerrado} entre llaves son variables externas proporcionadas por ConditionalEvents (capturadas) o PlaceholderAPI.
 
 Lease:
-- [[Enviar mensaje]]
+- [[Enviar un mensaje]]
 - [[Enviar broadcast]]
 - [[Traducir un texto]]
 - [[Enviar mensaje a Discord]]
