@@ -7,8 +7,8 @@
 - ### [[Ejemplos de uso]]
   - [[Soporte parcial para Chatty, ChatManger, DiscordSRV u otros|Ejemplos-de-uso#Soporte parcial para otros plugins de chat]]
   - [[Sin chat, ideal para lobby's de login ;D|Ejemplos-de-uso#No chat, ideal for login lobbies ;D]]
-  - [[Chat condicional (Avanzado)|Ejemplos-de-uso#Chat condicional con ConditionalEvents Avanzado]]
   - [[¡Personalizacion al máximo con JSON!!|Ejemplos-de-uso#Máxima personalización con JSON]]
+  - [[Chat condicional (Avanzado)|Ejemplos-de-uso#Chat condicional con ConditionalEvents Avanzado]]
   - [[¡Chat al estilo clasico!|Ejemplos-de-uso#Chat clásico]]
 
 - ### ChatTranslator API

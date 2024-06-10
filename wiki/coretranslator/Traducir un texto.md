@@ -1,4 +1,4 @@
-Translate permite traducir solo un mensaje de un idioma a otro.
+`cot_translate` permite traducir solo un mensaje de un idioma a otro.
 
 ### Sintaxis:
 `%cot_translate; <sourceLang>; <targetLang>; <mensaje>%`

@@ -32,7 +32,7 @@ Este método convierte una cadena a un objeto `LanguagesBase` correspondiente al
 
 ```java
 public class util {
-	public static 	UUID getUUID(Object sender);
+	public static UUID getUUID(Object sender);
 }
 ```
 

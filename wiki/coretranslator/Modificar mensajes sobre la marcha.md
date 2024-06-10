@@ -1,4 +1,4 @@
-`cot_var` no solo permite reformatear un mensaje sobre la marcha, sino también acceder a **cada función** del evento. Esto significa que ahora tienes total libertad para usar tu imaginación.
+No solo se puede reformatear un mensaje sobre la marcha, sino también acceder a **cada función** del evento. Esto significa que ahora tienes total libertad para usar tu imaginación.
 
 ### Sintaxis:
 

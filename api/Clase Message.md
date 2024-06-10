@@ -7,85 +7,85 @@ A continuación, se describen casi todos los métodos:
 ```java
 public class Message {
 //	Establece el destinario como otro objeto Message para este remitente.
-	Message setTo(Message to);
+ 	public Message setTo(Message to);
 //	Obtiene el destinario como otro objeto Message.
-	Message getTo();
+ 	public Message getTo();
 
 //	Establece el jugador(online) o consola.
-	Message setSender(CommandSender sender);
+ 	public Message setSender(CommandSender sender);
 //	Obtiene el sender.
-	CommandSender getSender();
+ 	public CommandSender getSender();
 
 //	Cambia el nombre del sender(Solo a nivel de ChT).
-	String setSenderName();
+ 	public String setSenderName();
 //	Obtiene el nombre del sender.
-	String getSenderName();
+ 	public String getSenderName();
 //	Obtiene el tipo del sender.
-	String getSenderType();
-	
+ 	public String getSenderType();
+ 	public 
 //	Obtiene los formatos de los mensajes/toolTips.
-	Formats getMessages();
-	Formats getToolTips();
+ 	public Formats getMessages();
+ 	public Formats getToolTips();
 
 //	Establece los sonidos.
-	Message setSounds(String sounds);
+ 	public Message setSounds(String sounds);
 //	Establece un sonido.
-	Message setSound(int index, String sound);
+ 	public Message setSound(int index, String sound);
 //	Obtiene un sonido en específico.
-	String getSound(int index);
+ 	public String getSound(int index);
 //	Obtiene todos los sonidos.
-	String getSounds();
+ 	public String getSounds();
 
 //	Indica si este mensaje se mostrará o no.
-	Message setCancelledThis(boolean isCancelled);
+ 	public Message setCancelledThis(boolean isCancelled);
 
 //	Indica si este chat se mostrará o no.
-	Message setCancelled(boolean isCancelled);
+ 	public Message setCancelled(boolean isCancelled);
 
 //	Establece el idioma origen.
-	Message setLangSource(TranslatorBase.LanguagesBase lang);
-	Message setLangSource(String lang);
+ 	public Message setLangSource(TranslatorBase.LanguagesBase lang);
+ 	public Message setLangSource(String lang);
 //	Obtiene el idioma de origen.
-	String getLangSource();
+ 	public String getLangSource();
 
 //	Establece el idioma destino.
-	Message setLangTarget(TranslatorBase.LanguagesBase lang);
-	Message setLangTarget(String lang);
+ 	public Message setLangTarget(TranslatorBase.LanguagesBase lang);
+ 	public Message setLangTarget(String lang);
 //	Obtiene el idioma destino.
-	String getLangTarget();
+ 	public String getLangTarget();
 
 //	Indica si se utilizará PlaceholderAPI para formatear el mensaje.
-	Message setFormatPAPI(boolean formatPAPI);
+ 	public Message setFormatPAPI(boolean formatPAPI);
 //	Obtiene si se utilizará PlaceholderAPI.
-	Boolean getFormatPAPI();
+ 	public Boolean getFormatPAPI();
 
-//	Indica si se forzara a usar los colores, caso contrario dependera del permiso.
-	Message setForceColor(boolean color);
+//	-1 no color, 0 depende del permiso, 1 forzado.
+ 	public Message setColor(byte color);
 //	Obtiene si se forzara los colores.
-	Boolean isForceColor();
+ 	public Boolean isColor();
 
 //	Obtener una copia identica del mensaje.
-	Message clone();
+ 	public Message clone();
 
 //	Obtener el UUID del mensaje.
-	UUID getUUID();
+ 	public UUID getUUID();
 }
 ```
 
 ### Métodos de los formatos.
 ```java
 public class Formats {
-	void setFormat(int index, String format);
-	void setText(int index, String text);
+ 	public void setFormat(int index, String format);
+ 	public void setText(int index, String text);
 
-	void setFormats(String... formats);
-	void setTexts(String... texts);
+ 	public void setFormats(String... formats);
+ 	public void setTexts(String... texts);
 
-	String getFormat(int index);
-	String getText(int index);
+ 	public String getFormat(int index);
+ 	public String getText(int index);
 
-	String[] getFormats();
-	String[] getTexts();
+ 	public String[] getFormats();
+ 	public String[] getTexts();
 }
 ```
 
@@ -93,7 +93,7 @@ public class Formats {
 
 ```java
 public class Message {
-	String toJson();
+ 	public String toJson();
 }
 ```
 
@@ -103,7 +103,7 @@ Este método devuelve una representación en formato JSON del mensaje actual. Es
 
 ```java
 public class Message {
-	Message fromJson(String json);
+ 	public Message fromJson(String json);
 }
 ```
 
@@ -113,27 +113,26 @@ El parámetro `json` debe ser una cadena de datos en formato JSON que contenga l
 
 ```json
 {
-	"from": {
-		"senderName": "Juan",
-		"messages": {
-			"formats": ["..."],
-			"texts": ["..."]
-		},
-		"toolTips": {
-			"formats": ["..."],
-			"texts": ["..."]
-		},
-		"sounds": ["..."],
-		"isCancelled": false,
-		"langSource": "es",
-		"langTarget": "en",
-		"isColor": true,
-		"isPAPI": true
-	},
+ 	 "from": {
+ 	  	"senderName": "Juan",
+ 	  	"messages": {
+ 	  		"formats": ["..."],
+ 	  			"texts": ["..."]
+ 	  	 },
+ 	  	 "toolTips": {
+ 	  	  	 "formats": ["..."],
+ 	  	  	 "texts": ["..."]
+ 	  	 },
+ 	  	 "sounds": ["..."],
+ 	  	 "isCancelled": false,
+ 	  	 "langSource": "es",
+ 	  	 "langTarget": "en",
+ 	  	 "isColor": true,
+ 	  	 "isPAPI": true
+ 	 },
 
-	"to": {}
+ 	 "to": {}
 }
-
 ```
 
 Este método te permite cargar mensajes previamente guardados y utilizarlos como modelos para enviar mensajes personalizados a los jugadores.
